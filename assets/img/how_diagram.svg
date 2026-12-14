@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect width="980" height="500" rx="20" fill="#11151C"/>
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9 z" fill="#98A2B3"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#161C25; stroke:rgba(255,255,255,.14); rx:14; }
+    .t1 { fill:#E9EDF3; font-size:19px; font-weight:700; }
+    .t2 { fill:#98A2B3; font-size:13px; }
+    .lbl { fill:#7db4ff; font-size:12.5px; font-weight:600; }
+    .wire { stroke:#98A2B3; stroke-width:1.6; fill:none; marker-end:url(#arr); }
+  </style>
+
+  <!-- phone -->
+  <rect class="box" x="30" y="42" width="220" height="92" rx="14"/>
+  <text class="t1" x="140" y="80" text-anchor="middle">Phone / App</text>
+  <text class="t2" x="140" y="104" text-anchor="middle">Vertix APK · browser</text>
+
+  <!-- ESP32 -->
+  <rect class="box" x="360" y="30" width="300" height="116" rx="14" stroke="rgba(61,139,253,.55)"/>
+  <text class="t1" x="510" y="66" text-anchor="middle">ESP32 DevKit V1</text>
+  <text class="t2" x="510" y="90" text-anchor="middle">web server · 20 Hz WebSocket</text>
+  <text class="t2" x="510" y="110" text-anchor="middle">control loop · failsafes</text>
+  <text class="t2" x="510" y="130" text-anchor="middle">OTA · ARIA assistant</text>
+
+  <!-- ESC -->
+  <rect class="box" x="40" y="268" width="270" height="92" rx="14" stroke="rgba(242,194,48,.5)"/>
+  <text class="t1" x="175" y="306" text-anchor="middle">ESC 30 A + A2212</text>
+  <text class="t2" x="175" y="330" text-anchor="middle">8&#8243; prop in duct — suction</text>
+
+  <!-- TB6612 -->
+  <rect class="box" x="370" y="268" width="280" height="92" rx="14" stroke="rgba(62,207,142,.5)"/>
+  <text class="t1" x="510" y="306" text-anchor="middle">2&#215; TB6612FNG</text>
+  <text class="t2" x="510" y="330" text-anchor="middle">4&#215; N20 geared motors — drive</text>
+
+  <!-- PSU -->
+  <rect class="box" x="700" y="268" width="250" height="92" rx="14"/>
+  <text class="t1" x="825" y="306" text-anchor="middle">12 V PSU (tether)</text>
+  <text class="t2" x="825" y="330" text-anchor="middle">20 A SMPS · 12.0&#8211;12.4 V</text>
+
+  <!-- perfboard strip -->
+  <rect class="box" x="40" y="408" width="910" height="56" rx="14"/>
+  <text class="t2" x="495" y="441" text-anchor="middle">Perfboard + case — terminal blocks · sump wiring · <tspan fill="#F2C230">16 AWG parallel split: ESC branch + VM rails · common GND</tspan></text>
+
+  <!-- wires -->
+  <path class="wire" d="M 250 88 C 300 88, 310 88, 356 88"/>
+  <text class="lbl" x="303" y="76" text-anchor="middle">Wi-Fi · HTTP+WS</text>
+
+  <path class="wire" d="M 420 146 C 380 200, 300 210, 175 264"/>
+  <text class="lbl" x="255" y="205" text-anchor="middle">GPIO18 · 1000&#8211;2000 &#181;s @ 50 Hz</text>
+
+  <path class="wire" d="M 510 146 L 510 264"/>
+  <text class="lbl" x="598" y="205" text-anchor="middle">PWM 20 kHz</text>
+
+  <path class="wire" d="M 760 268 C 740 230, 700 220, 660 146" stroke="#F2C230" marker-end="url(#arr)"/>
+  <path class="wire" d="M 825 268 L 825 380 L 560 380 L 510 364" stroke="#F2C230"/>
+  <text class="lbl" x="700" y="182" text-anchor="middle" fill="#F2C230">12 V</text>
+  <text class="lbl" x="690" y="372" text-anchor="middle" fill="#F2C230">12 V rails</text>
+</svg>

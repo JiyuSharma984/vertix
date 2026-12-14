@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur</title>
+<meta name="description" content="VERTIX WB-01 — a wall-climbing robot built by four students at NTTF RNTC Jamshedpur. Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VERTIX WB-01">
+  <meta property="og:title" content="VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur">
+  <meta property="og:description" content="Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates — built in-house by four students.">
+  <meta property="og:image" content="assets/img/01_assembly_iso.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VERTIX WB-01 — Wall-Climbing Robot">
+  <meta name="twitter:description" content="Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates — built by four students at NTTF RNTC Jamshedpur.">
+  <meta name="twitter:image" content="assets/img/01_assembly_iso.png">
+<link rel="icon" href="assets/img/vertix_icon.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0B0D10">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js",
+               "three/addons/": "./vendor/" } }
+</script>
+<style>
+:root{
+  --bg:#0B0D10; --panel:#11151C; --panel2:#161C25; --line:rgba(255,255,255,.08);
+  --text:#E9EDF3; --dim:#98A2B3; --blue:#3D8BFD; --amber:#F2C230; --ok:#3ECF8E; --err:#FF5D5D;
+  --rad:16px; --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Inter",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+h1,h2,h3{font-weight:800;letter-spacing:-.015em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--blue);border-radius:2px}
+h2.sec{font-size:clamp(30px,4.4vw,42px);margin:10px 0 12px;line-height:1.08}
+p.lead{color:var(--dim);font-size:clamp(14.5px,2vw,16.5px);max-width:720px;margin:0 0 34px}
+section{padding:92px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .22s,border-color .22s,box-shadow .22s;user-select:none}
+.btn:hover{transform:translateY(-2px);border-color:rgba(61,139,253,.55);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn.pri{background:linear-gradient(135deg,#2f7bf6,#1E5FD6);border-color:transparent;box-shadow:0 8px 26px rgba(46,110,235,.32)}
+.btn.pri:hover{box-shadow:0 12px 34px rgba(46,110,235,.45)}
+.btn.small{padding:7px 13px;font-size:12.5px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .in{max-width:var(--max);margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;gap:18px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text);white-space:nowrap}
+nav .brand img.vi{height:26px;border-radius:7px}
+nav .brand .wb{color:var(--dim);font-weight:700;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:2px 7px}
+nav .brand img.nl{height:26px;background:#fff;border-radius:6px;padding:2px 4px;margin-left:2px}
+nav .links{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{color:var(--dim);font-size:13px;font-weight:600;padding:7px 10px;border-radius:9px;white-space:nowrap;transition:color .2s,background .2s}
+nav .links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+@media(max-width:700px){nav .in{height:56px;gap:10px}nav .brand span{display:none}nav .brand img.nl{display:none}}
+/* ---------- hero ---------- */
+header.hero{position:relative;overflow:hidden;padding:118px 0 84px}
+header.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 420px at 12% -8%,rgba(61,139,253,.13),transparent 62%),
+             radial-gradient(700px 380px at 92% 4%,rgba(242,194,48,.07),transparent 60%)}
+#heroStage{position:absolute;top:0;left:0;right:0;height:min(88vh,700px);z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(17,21,28,.66);animation:drop .7s .05s both}
+.hero h1{font-size:clamp(46px,7vw,82px);margin:18px 0 14px;line-height:1.02;max-width:760px;animation:drop .7s .16s both}
+.hero h1 .gx{background:linear-gradient(92deg,#7db4ff,#3D8BFD 52%,#F2C230);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 7s ease-in-out infinite}
+.hero p.sub{color:var(--dim);font-size:clamp(15px,2.2vw,17.5px);max-width:640px;margin:0 0 26px;animation:drop .7s .28s both}
+.howpills{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 30px;animation:drop .7s .4s both}
+.howpill{display:inline-flex;align-items:center;gap:9px;background:rgba(13,17,23,.72);border:1px solid var(--line);border-radius:999px;
+  padding:9px 15px;font-size:12.8px;font-weight:600;color:var(--dim);backdrop-filter:blur(8px)}
+.howpill i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor;animation:pill 4.2s infinite}
+.howpill .b{color:var(--blue)} .howpill .a{color:var(--amber)} .howpill .g{color:var(--ok)}
+.howpill:nth-of-type(2) i{animation-delay:1.4s} .howpill:nth-of-type(3) i{animation-delay:2.8s}
+@keyframes pill{0%,18%,100%{transform:scale(1);opacity:.75}8%{transform:scale(1.55);opacity:1}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;animation:drop .7s .5s both}
+.refimg{margin:30px auto 0;max-width:880px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0e1218}
+.refimg img{display:block;width:100%}
+.refimg figcaption{padding:10px 16px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line)}
+.scrollcue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;color:var(--dim);font-size:20px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,7px)}}
+@keyframes drop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes shift{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@media(max-width:900px){header.hero{padding:96px 0 60px}#heroStage{height:480px;opacity:.5}}
+/* ---------- cards ---------- */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(61,139,253,.4);box-shadow:0 16px 44px rgba(0,0,0,.4)}
+.card h3{margin:0 0 8px;font-size:16.5px}
+.card p{margin:0;color:var(--dim);font-size:13.8px}
+.card .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;margin-bottom:13px;background:rgba(61,139,253,.14)}
+.card .ic.a{background:rgba(242,194,48,.14)} .card .ic.g{background:rgba(62,207,142,.14)} .card .ic.r{background:rgba(255,93,93,.12)}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:20px;text-align:center}
+.stat b{display:block;font-size:clamp(26px,4.4vw,38px);font-weight:800;background:linear-gradient(180deg,#fff,#8fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--dim);font-size:12.5px;font-weight:600}
+/* ---------- 3D viewer ---------- */
+.vwrap{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+.vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.vbar label{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);font-weight:600}
+.vbar input[type=range]{accent-color:var(--blue);width:170px}
+.vhint{margin-left:auto;font-size:11.5px;color:var(--dim)}
+#vviewport{height:560px;position:relative}
+#vviewport canvas{display:block;width:100%;height:100%}
+@media(max-width:760px){#vviewport{height:400px}.vbar input[type=range]{width:120px}}
+.legend{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.legend span{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--panel2)}
+/* ---------- tables ---------- */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:none}
+th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;width:190px;background:rgba(255,255,255,.02)}
+td{color:var(--text)}
+td code{background:rgba(61,139,253,.12);border-radius:6px;padding:2px 7px;font-size:12.5px}
+/* ---------- campus ---------- */
+.campus{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:stretch}
+@media(max-width:860px){.campus{grid-template-columns:1fr}}
+.campus figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.campus img{display:block;width:100%;height:100%;object-fit:cover;min-height:300px}
+.campus .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:520px){.campus .facts{grid-template-columns:1fr 1fr}}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.fact b{display:block;font-size:19px}
+.fact span{color:var(--dim);font-size:11.5px}
+.campus p{color:var(--dim);font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media(max-width:800px){.gal{grid-template-columns:repeat(2,1fr)}}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;transition:transform .3s}
+.gal figure:hover img{transform:scale(1.02)}
+.gal figcaption{font-size:12px;color:var(--dim);padding:8px 4px}
+/* ---------- team ---------- */
+.makers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6px}
+@media(max-width:900px){.makers{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.makers{grid-template-columns:1fr}}
+.maker{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:22px;display:flex;gap:14px;align-items:center;transition:transform .25s,border-color .25s}
+.maker:hover{transform:translateY(-4px);border-color:rgba(61,139,253,.4)}
+.maker .av{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:15px;background:linear-gradient(135deg,#8fc2ff,#3D8BFD);color:#0B0D10;flex:none}
+.maker b{display:block;font-size:14.5px}
+.maker span{color:var(--dim);font-size:12px;font-weight:600;letter-spacing:.04em}
+/* ---------- downloads ---------- */
+.dlcard{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:18px 20px;margin-bottom:12px;transition:border-color .25s,transform .25s}
+.dlcard:hover{border-color:rgba(61,139,253,.4);transform:translateY(-3px)}
+.dlcard .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(61,139,253,.14);flex:none}
+.dlcard .ic.a{background:rgba(242,194,48,.14)} .dlcard .ic.g{background:rgba(62,207,142,.14)} .dlcard .ic.r{background:rgba(255,93,93,.12)}
+.dlcard .meta{min-width:0}
+.dlcard .meta b{display:block;font-size:14.5px}
+.dlcard .meta > span{color:var(--dim);font-size:12.8px;display:block;overflow:hidden;text-overflow:ellipsis}
+.dlcard .act{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center}
+.pill{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.pill.pub{background:rgba(62,207,142,.14);color:var(--ok)}
+.pill.lock{background:rgba(255,93,93,.12);color:var(--err)}
+/* ---------- vault ---------- */
+#vaultBox{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:24px;max-width:560px}
+#vaultBox .row{display:flex;gap:10px;flex-wrap:wrap}
+input.pin{flex:1;min-width:200px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);
+  padding:12px 16px;font-size:15px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.06em;outline:none;transition:border-color .2s}
+input.pin:focus{border-color:var(--blue)}
+#vaultErr{color:var(--dim);font-size:13px;min-height:18px;margin-top:8px}
+.hidden{display:none!important}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pulse{animation:pulse .6s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,207,142,.5)}100%{box-shadow:0 0 0 22px rgba(62,207,142,0)}}
+.who{display:flex;align-items:center;gap:12px;background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.35);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.who .av{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#8ff0c0,#3ECF8E);color:#0B0D10;flex:none}
+.secret{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.secret code{font-size:14px;letter-spacing:.03em;word-break:break-all}
+.secret .k{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em}
+.secret button{margin-left:auto;flex:none}
+.logbox{max-height:240px;overflow:auto;font-size:12.5px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.logbox .row{display:flex;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--dim)}
+.logbox .row:last-child{border-bottom:none}
+.logbox .row b{color:var(--text);flex:none}
+.logbox .row .t{margin-left:auto;flex:none;font-size:11px}
+/* ---------- changelog ---------- */
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:4px 18px}
+details summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";margin-left:auto;color:var(--dim);font-size:18px}
+details[open] summary:after{content:"–"}
+details .body{color:var(--dim);font-size:13.8px;padding:0 0 14px}
+.tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(61,139,253,.15);color:var(--blue)}
+.tag.latest{background:rgba(62,207,142,.15);color:var(--ok)}
+/* ---------- footer ---------- */
+footer{padding:46px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+footer .in{max-width:var(--max);margin:0 auto;padding:0 22px;display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer img.nl{height:30px;background:#fff;border-radius:6px;padding:3px 6px}
+/* ---------- scroll-spy / back-to-top / lightbox ---------- */
+nav .links a.active{color:var(--text);background:rgba(61,139,253,.18)}
+#btt{position:fixed;right:20px;bottom:20px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(17,21,28,.85);color:var(--text);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateY(8px);backdrop-filter:blur(8px)}
+#btt.show{opacity:1;pointer-events:auto;transform:none}
+#btt:hover{border-color:var(--blue)}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(5,7,9,.93);display:grid;place-items:center;cursor:zoom-out;padding:4vh}
+#lb img{max-width:94vw;max-height:88vh;border-radius:12px;border:1px solid var(--line)}
+/* ---------- timeline ---------- */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 34px;position:relative}
+.tl::before{content:"";position:absolute;top:-22px;left:6px;right:6px;height:2px;background:linear-gradient(90deg,var(--blue),var(--amber),var(--ok),var(--err))}
+.tlitem{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:18px}
+.tlitem::before{content:"";position:absolute;top:-28px;left:22px;width:11px;height:11px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(61,139,253,.18)}
+.tlitem:nth-child(2)::before{background:var(--amber);box-shadow:0 0 0 4px rgba(242,194,48,.18)}
+.tlitem:nth-child(3)::before{background:var(--ok);box-shadow:0 0 0 4px rgba(62,207,142,.18)}
+.tlitem:nth-child(4)::before{background:var(--err);box-shadow:0 0 0 4px rgba(255,93,93,.15)}
+.tlitem .v{color:var(--amber);font-size:11px;font-weight:800;letter-spacing:.08em}
+.tlitem b{display:block;font-size:14.5px;margin:2px 0 6px}
+.tlitem p{margin:0;color:var(--dim);font-size:12.8px}
+@media(max-width:900px){.tl{grid-template-columns:1fr 1fr}.tl::before,.tlitem::before{display:none}}
+@media(max-width:560px){.tl{grid-template-columns:1fr}}
+/* ---------- checksums ---------- */
+.sha{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.sha b{font-size:12.5px;flex:none;width:240px}
+.sha code{font-size:11px;color:var(--dim);word-break:break-all;background:var(--panel2);border:1px solid var(--line);padding:4px 8px;border-radius:8px;flex:1;min-width:260px}
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv,.howpill i,.hero h1,.kick,.hero p.sub,.howpills,.cta,.heroimg,.scrollcue{animation:none!important;transition:none!important;opacity:1;transform:none}
+  #heroStage{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="in">
+    <a class="brand" href="#top">
+      <img class="vi" src="assets/img/vertix_icon.png" alt="VERTIX icon">
+      <span>VERTIX</span>
+      <span class="wb">WB-01</span>
+      <img class="nl" src="assets/img/nttf_logo.png" alt="NTTF logo">
+    </a>
+    <div class="links">
+      <a href="#model">3D Model</a><a href="#features">Features</a><a href="#how">How it works</a>
+      <a href="#specs">Specs</a><a href="#campus">Campus</a><a href="#team">Team</a>
+      <a href="#downloads">Downloads</a><a href="#vault">Vault</a><a href="#changelog">Changelog</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div id="heroStage" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="kick">NTTF RNTC Jamshedpur · student project · 2026</span>
+    <h1>VERTIX <span class="gx">WB-01</span><br>climbs walls.</h1>
+    <p class="sub">A wall-climbing robot that holds itself on the wall with a ducted-fan suction system, drives on four geared wheels, and is controlled from any phone browser — with live telemetry, OTA updates and an on-board assistant named ARIA.</p>
+    <div class="howpills" aria-hidden="true">
+      <span class="howpill"><i class="b"></i>Ducted fan pulls it onto the wall</span>
+      <span class="howpill"><i class="a"></i>4 geared wheels drive it around</span>
+      <span class="howpill"><i class="g"></i>Your phone controls it over Wi-Fi</span>
+    </div>
+    <div class="cta">
+      <a class="btn pri" href="#model">Explore the CAD in 3D ↓</a>
+      <a class="btn" href="#downloads">Downloads &amp; docs</a>
+    </div>
+  </div>
+  <a class="scrollcue" href="#model" aria-hidden="true">⌄</a>
+</header>
+
+<main>
+
+<section id="model">
+  <div class="wrap">
+    <span class="eyebrow rv">Interactive CAD</span>
+    <h2 class="sec rv">Spin it. Zoom it. Blow it apart.</h2>
+    <p class="lead rv">The real print-ready geometry in true assembly positions, straight from the project's STEP/STL pipeline — plus the A2212 suction motor with its 8″ prop, the four N20 gear motors and the 44 mm drive wheels. Drag to orbit, scroll to zoom, and pull the Explode slider to watch the chassis come apart.</p>
+    <div class="vwrap rv">
+      <div class="vbar">
+        <label>Auto-rotate <input type="checkbox" id="vRot" checked></label>
+        <label>Explode <input type="range" id="vExp" min="0" max="100" value="0"></label>
+        <button class="btn small" id="vReset">Reset view</button>
+        <span class="vhint">drag · scroll · explode</span>
+      </div>
+      <div id="vviewport"></div>
+      <div class="legend">
+        <span>Front &amp; rear plates</span><span>212 mm duct</span><span>Motor spider</span>
+        <span>A2212 + 8″ prop</span><span>N20 holders ×4</span><span>N20 motors ×4</span><span>Wheels ×4</span><span>Electronics bay</span>
+      </div>
+    </div>
+    <figure class="refimg rv">
+      <img src="assets/img/01_assembly_iso.png" alt="VERTIX WB-01 chassis assembly render" loading="lazy">
+      <figcaption>Reference render — full assembly (plates, duct, ribbed spider, lip slot, N20 holders + wheels, electronics bay) from the project's STEP pipeline.</figcaption>
+    </figure>
+    <p class="lead rv" style="margin-top:22px">Full editable STEP + print-ready STLs are in <a href="#downloads">Downloads</a>. Perfboard electronics case and the N20 holder (M3 variant) have their own packages.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow rv">What it does</span>
+    <h2 class="sec rv">A climber with a brain</h2>
+    <p class="lead rv">Everything on the robot — adhesion, drive, telemetry, security — is orchestrated by one ESP32 running firmware the team wrote from scratch.</p>
+    <div class="g3">
+      <div class="card rv"><div class="ic">🌀</div><h3>Ducted-fan suction</h3><p>A2212 2200 kV motor with an 8″ prop in a 212 mm duct holds the robot on the wall with a controlled 1–2 mm lip gap.</p></div>
+      <div class="card rv"><div class="ic">🕹️</div><h3>Browser control</h3><p>The ESP32 serves its own dashboard — twin joysticks, throttle fader, armed indication. No app install needed; an Android app exists too.</p></div>
+      <div class="card rv"><div class="ic">📡</div><h3>Live telemetry</h3><p>20 Hz WebSocket stream: current estimate, die temperature, loop rate, signal, latency, failsafe state — all graphed live.</p></div>
+      <div class="card rv"><div class="ic">🗣️</div><h3>ARIA assistant</h3><p>On-device, rule-based diagnostics that watches every system and speaks up only when something truly needs attention (calm mode included).</p></div>
+      <div class="card rv"><div class="ic">🛡️</div><h3>Failsafes</h3><p>600 ms link watchdog stops the wheels while suction holds; suction idle timeout; task watchdog reboots a wedged loop in 4 s.</p></div>
+      <div class="card rv"><div class="ic">⏫</div><h3>OTA updates</h3><p>Firmware updates over Wi-Fi with automatic rollback if a new build doesn't prove itself in 30 s. No USB needed after first flash.</p></div>
+      <div class="card rv"><div class="ic">🔒</div><h3>Control lock</h3><p>Driving and arming sit behind the admin password; the red STOP button always works without it. Recovery key after 3 failed attempts.</p></div>
+      <div class="card rv"><div class="ic">🧠</div><h3>Crash forensics</h3><p>The last 8 unexpected reboots are logged with reset reasons and uptime — power problems show up as data, not mysteries.</p></div>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-to="15">0</b><span>firmware versions</span></div>
+      <div class="stat"><b data-to="20">0</b><span>Hz telemetry</span></div>
+      <div class="stat"><b data-to="212">0</b><span>mm suction duct</span></div>
+      <div class="stat"><b data-to="4">0</b><span>N20 wheel drive</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow rv">Architecture</span>
+    <h2 class="sec rv">How it works</h2>
+    <p class="lead rv">One tether, one brain, two drive circuits. The phone talks to the ESP32 over Wi-Fi; the ESP32 drives the suction ESC and two motor bridges.</p>
+    <img class="rv" src="assets/img/how_diagram.svg" alt="System architecture diagram" style="width:100%;border:1px solid var(--line);border-radius:20px;background:var(--panel)">
+    <div class="g3" style="margin-top:22px">
+      <div class="card rv"><h3>Adhesion circuit</h3><p>ESC pulse 1000–2000 µs @ 50 Hz, ramped in firmware; armed state requires zero throttle, buzz confirmation and a prop-clear wizard.</p></div>
+      <div class="card rv"><h3>Drive circuit</h3><p>Skid-steer mixing (l = y+x, r = y−x) at 20 kHz PWM with slew limiting and short-brake idle for grip on the wall.</p></div>
+      <div class="card rv"><h3>Power</h3><p>12 V / 20 A SMPS tether, split in parallel to the ESC branch and the TB6612 VM rails; ESP32 fed 5 V from the ESC BEC — never USB and PSU together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="wrap">
+    <span class="eyebrow rv">Numbers</span>
+    <h2 class="sec rv">Specifications</h2>
+    <div class="tblwrap rv"><table>
+      <tr><th>Chassis</th><td>2× 3D-printed plates · 212 mm duct · ~400 g target</td></tr>
+      <tr><th>Suction</th><td>A2212 2200 kV · 8″ prop · 30 A ESC · duct gap 1–2 mm</td></tr>
+      <tr><th>Drive</th><td>4× N20 geared (12 V) on 2× TB6612FNG · 44 mm wheels</td></tr>
+      <tr><th>Brain</th><td>ESP32 DevKit V1 (30-pin) · fw v1.6.5 · 88% flash / 57 KB RAM</td></tr>
+      <tr><th>Control</th><td>Web dashboard (AP <code>WALLBOT-NTTF</code> · 192.168.4.1) + Android app</td></tr>
+      <tr><th>Telemetry</th><td>20 Hz WebSocket · current est., temp, loop Hz, RSSI, latency</td></tr>
+    </table></div>
+    <div class="tblwrap rv"><table>
+      <tr><th>Power</th><td>12 V / 20 A SMPS tether · 12.0–12.4 V · never above 13 V</td></tr>
+      <tr><th>Safety</th><td>600 ms link failsafe · suction idle timeout · 4 s task watchdog</td></tr>
+      <tr><th>Updates</th><td>OTA + 30 s rollback window · FULL flash image for new boards</td></tr>
+      <tr><th>Security</th><td>Admin password gate · control lock · recovery after 3 fails · session tokens</td></tr>
+      <tr><th>Thermals</th><td>CPU 160 MHz · Wi-Fi TX 15 dBm · die ~50–60 °C typical</td></tr>
+      <tr><th>Diagnostics</th><td>8-slot crash ring (reset reasons) · ARIA checks · live gauges</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="campus">
+  <div class="wrap">
+    <span class="eyebrow rv">Where it's built</span>
+    <h2 class="sec rv">NTTF RNTC — Golmuri, Jamshedpur</h2>
+    <div class="campus" style="margin-top:26px">
+      <figure class="rv"><img src="assets/img/campus.jpg" alt="RD Tata Technical Education Centre, Golmuri — home of NTTF RNTC Jamshedpur" loading="lazy"></figure>
+      <div class="rv">
+        <p>The team builds and tests VERTIX at the Nettur Technical Training Foundation (NTTF) training centre in Jamshedpur — centre code <b>RNTC</b> — which operates inside the R. D. Tata Technical Education Centre campus at Golmuri, Agrico Post, Jamshedpur. That RNTC prefix is exactly what you see in every team member's roll number — <code style="background:rgba(61,139,253,.12);border-radius:6px;padding:2px 7px;font-size:12.5px">RNTC0424026</code> and friends.</p>
+        <p>NTTF, established in 1959, is one of India's premier institutions for hands-on technical training, with centres across the country and over a hundred thousand alumni. The Jamshedpur centre's workshops, labs and machine shops gave this project its benches, its printers, its soldering stations — and its four engineers.</p>
+        <div class="facts">
+          <div class="fact"><b>1959</b><span>NTTF established</span></div>
+          <div class="fact"><b>100k+</b><span>alumni nationwide</span></div>
+          <div class="fact"><b>RNTC</b><span>our centre code</span></div>
+          <div class="fact"><b>Golmuri</b><span>Jamshedpur, Jharkhand</span></div>
+        </div>
+        <p style="font-size:12px">Source: NTTF official centre listings — NTTF Training Centre @ Jamshedpur (RDTTEC), Golmuri, Jamshedpur-831009.</p>
+      </div>
+    </div>
+    <div class="gal rv">
+      <figure><img src="assets/img/03_underside_iso.png" alt="Underside" loading="lazy"><figcaption>Underside — duct lip, spider, wheel line</figcaption></figure>
+      <figure><img src="assets/img/04_half_section.png" alt="Half section" loading="lazy"><figcaption>Half section — plate stack &amp; duct shroud</figcaption></figure>
+      <figure><img src="assets/img/05_dimension_sheet.png" alt="Dimension sheet" loading="lazy"><figcaption>Dimension sheet — classic rev3</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <span class="eyebrow rv">About the makers</span>
+    <h2 class="sec rv">Built by four students</h2>
+    <p class="lead rv">Designed, soldered, coded and crashed — entirely in-house at NTTF RNTC Jamshedpur.</p>
+    <div class="makers">
+      <div class="maker rv"><div class="av">JS</div><div><b>JIYA SHARMA</b><span>LEADER · RNTC0424026</span></div></div>
+      <div class="maker rv"><div class="av">UP</div><div><b>UJJAINI PATRO</b><span>CO-LEADER · RNTC0424021</span></div></div>
+      <div class="maker rv"><div class="av">AS</div><div><b>ANIKET SINGH</b><span>TEAM MEMBER · RNTC0423054</span></div></div>
+      <div class="maker rv"><div class="av">VS</div><div><b>VATSALYA SHREYAS</b><span>TEAM MEMBER · RNTC0424048</span></div></div>
+    </div>
+    <div class="card rv" style="margin-top:22px;display:flex;gap:14px;align-items:center">
+      <div class="ic a" style="margin:0">🩹</div>
+      <div><b>Livery &amp; decals</b><p>White cast vinyl sticker set — sheet, roundel, chevrons, labels, badge (see Downloads)</p></div>
+      <a class="btn small" style="margin-left:auto" href="assets/img/sticker_sheet.png" target="_blank" rel="noopener">View sheet</a>
+    </div>
+  </div>
+</section>
+
+<section id="downloads">
+  <div class="wrap">
+    <span class="eyebrow rv">Files</span>
+    <h2 class="sec rv">Downloads &amp; documentation</h2>
+    <p class="lead rv">CAD, print files, docs and the Android app are <b style="color:var(--ok)">public — install the app without any login</b>. Only the firmware package is credential-bearing and unlocks in the <a href="#vault">Vault</a> with a team member's personal access code.</p>
+    <div class="dlcard rv"><div class="ic">🧊</div><div class="meta"><b>Wallbot_CAD_Classic_rev3.zip</b><span>Full parametric CadQuery source + STEP + STL + render scripts</span></div><div class="act"><a class="btn small" href="files/Wallbot_CAD_Classic_rev3.zip" download>Download</a></div></div>
+    <div class="dlcard rv"><div class="ic">🖨️</div><div class="meta"><b>Print pack (STL)</b><span>Ready-to-slice STLs with print guide — plates, duct, spider, holders</span></div><div class="act"><a class="btn small" href="files/Wallbot_STL_Print_Files.zip" download>Download</a></div></div>
+    <div class="dlcard rv"><div class="ic">📦</div><div class="meta"><b>Perfboard electronics case</b><span>Tray + lid STL/STEP — 40 mm interior, wire sump, M4 ears</span></div><div class="act"><a class="btn small" href="files/Wallbot_Perfboard_Case.zip" download>Download</a></div></div>
+    <div class="dlcard rv"><div class="ic">🔩</div><div class="meta"><b>N20 holder — M3 variant</b><span>Holder with M3 top hole (print ×4) · STL + STEP</span></div><div class="act"><a class="btn small" href="files/N20_Holder_M3.zip" download>Download</a></div></div>
+    <div class="dlcard rv"><div class="ic">🩹</div><div class="meta"><b>Sticker set v2</b><span>SVG + PNG decals, sheet + placement guide</span></div><div class="act"><a class="btn small" href="files/Wallbot_Stickers_v2.zip" download>Download</a></div></div>
+    <div class="dlcard rv"><div class="ic">📄</div><div class="meta"><b>Documentation pack</b><span>Getting started, passwords, API, assembly, safety — as Markdown</span></div><div class="act"><a class="btn small" href="files/Wallbot_Docs.zip" download>Download</a></div></div>
+    <div class="dlcard rv"><div class="ic g">📱</div><div class="meta"><b>Vertix app v1.6.5 (APK) — latest <span class="pill pub">public · no login</span></b><span>Direct install — Android may ask to allow installs from this source. No vault needed.</span></div><div class="act"><a class="btn small" style="background:linear-gradient(135deg,#27b57a,#1D8F5F);border-color:transparent" href="files/Vertix_v1.6.5.apk" download>Install APK</a></div></div>
+    <div class="dlcard rv"><div class="ic">🪧</div><div class="meta"><b>Booth poster (A4) <span class="pill pub">print-ready</span></b><span>300 dpi poster with a QR to this site — regenerate with <code>tools/make_poster.py --url &lt;final URL&gt;</code> before printing</span></div><div class="act"><a class="btn small" href="files/VERTIX_Booth_Poster.png" download>Download</a></div></div>
+    <div class="dlcard rv"><div class="ic r">🔒</div><div class="meta"><b>Firmware v1.6.5 (OTA + FULL) <span class="pill lock">protected</span></b><span>Contains factory credentials — unlocks in the Vault with a member access code</span></div><div class="act"><span id="fwMeta" style="color:var(--dim);font-size:12px">—</span><button class="btn small" data-vault-dl="firmware" disabled>Locked 🔒</button></div></div>
+    <details class="rv" style="margin-top:18px"><summary>SHA-256 checksums <span style="color:var(--dim);font-size:12px;font-weight:600">— verify a download before trusting a copy</span></summary><div class="body">
+      <p style="margin:0 0 12px">Linux/macOS: <code>sha256sum &lt;file&gt;</code> · Windows: <code>certutil -hashfile &lt;file&gt; SHA256</code></p>
+      <div class="sha"><b>Wallbot_CAD_Classic_rev3.zip</b><code>9d662b20fdc8c2f7ffc90e1dc41744c7cd6360cbc804403c784cd7e082a19124</code></div>
+      <div class="sha"><b>Wallbot_STL_Print_Files.zip</b><code>719782da55f2ac1c52b7917c08f0e26230f62a966ca3378e4763646076ddc80f</code></div>
+      <div class="sha"><b>Wallbot_Perfboard_Case.zip</b><code>30f85673054a8528a90247d5f3f3713bacd00ea31e868aa1a4a7e8d32e9e6b14</code></div>
+      <div class="sha"><b>N20_Holder_M3.zip</b><code>7cd3ec40f265ed0b57aa6445278980329a12f3ced2d841c3eea01a2491b0d865</code></div>
+      <div class="sha"><b>Wallbot_Stickers_v2.zip</b><code>5385bebff848c41f476d88e092d4a435091a46d339a44c12ffa28ef89f63bca6</code></div>
+      <div class="sha"><b>Wallbot_Docs.zip</b><code>b15984b596534198c5ee870d1b1f6e4267296a19c6624c4f203efb96d2e7de04</code></div>
+      <div class="sha"><b>Vertix_v1.6.5.apk</b><code>d4bf7d488f6061a5973288d431cc3305bcdf945fe7b94c90c80fd37af3d25652</code></div>
+      <div class="sha"><b>VERTIX_Booth_Poster.png</b><code>33fc293633d8ac9db7d28739bc35997d71c2794dc1a481a24653cc907b984941</code></div>
+    </div></details>
+    <p class="lead rv" style="margin-top:22px">Documentation is also browsable as Markdown:
+      <a href="docs/01_getting_started.md">getting started</a> · <a href="docs/02_passwords_and_recovery.md">passwords &amp; recovery</a> ·
+      <a href="docs/03_firmware_changelog.md">changelog</a> · <a href="docs/04_hardware_assembly.md">assembly</a> ·
+      <a href="docs/05_api_reference.md">API</a> · <a href="docs/06_safety_checklist.md">safety</a> · <a href="DEPLOY.md">hosting this site</a></p>
+  </div>
+</section>
+
+<section id="vault">
+  <div class="wrap">
+    <span class="eyebrow rv">Team only</span>
+    <h2 class="sec rv">🔐 The Vault</h2>
+    <p class="lead rv">Robot credentials + firmware, stored AES-256 encrypted. <b style="color:var(--text)">Each member unlocks with their own personal access code</b> — issued privately by the team leader, never published on this site. The vault records who unlocked and when. Decryption happens locally; nothing is sent anywhere.</p>
+    <div id="vaultBox" class="rv">
+      <p style="margin:0 0 12px;color:var(--dim);font-size:13.5px">Enter your personal access code</p>
+      <div class="row">
+        <input class="pin" id="vaultPin" type="password" placeholder="access code" autocomplete="off" spellcheck="false">
+        <button class="btn pri" id="vaultGo">Unlock</button>
+      </div>
+      <p id="vaultErr"></p>
+      <p style="color:var(--dim);font-size:12.5px;margin:6px 0 0">Forgot your code? The team <b>master recovery key</b> works after 3 failed attempts — or ask the leader for a new one (<a href="DEPLOY.md">DEPLOY.md</a>).</p>
+    </div>
+    <div id="vaultOpen" class="hidden" style="margin-top:8px">
+      <div class="who"><div class="av" id="whoAv">–</div><div><b id="whoName">–</b><div style="color:var(--dim);font-size:12.5px" id="whoMeta">–</div></div></div>
+      <div id="secretList"></div>
+      <div class="dlcard" style="margin-top:14px"><div class="ic r">🔒</div><div class="meta"><b>Wallbot_Firmware_v1.6.5.zip</b><span>OTA + FULL flash images, firmware source, deploy README</span></div><div class="act"><span id="fwMeta2" style="color:var(--dim);font-size:12px">—</span><button class="btn small" data-vault-dl="firmware" disabled>Locked 🔒</button></div></div>
+      <h3 style="margin:26px 0 10px;font-size:15px">Access log <span style="color:var(--dim);font-size:12px;font-weight:600">— stored locally in this browser</span></h3>
+      <div class="logbox" id="logList"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn small" id="logExport">Export JSON</button>
+        <button class="btn small" id="logClear">Clear log</button>
+        <button class="btn small" id="vaultLock" style="margin-left:auto">Lock vault</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <span class="eyebrow rv">History</span>
+    <h2 class="sec rv">Firmware changelog</h2>
+    <p class="lead rv">Fifteen shipped versions, from a joystick-on-a-string prototype to a locked, telemetry-rich, self-diagnosing climber.</p>
+    <div class="tl rv">
+      <div class="tlitem"><span class="v">PHASE 1 · v1.0–1.4</span><b>Prototype → product</b><p>First wall climbs, ESC beep protocol decoded, password + OTA foundation, full dashboard redesign with the ARIA assistant.</p></div>
+      <div class="tlitem"><span class="v">PHASE 2 · v1.5.x</span><b>The app</b><p>Vertix Android app born, crash-hunt releases 1.5.1–1.5.5, and the v1.5.3 compatibility pattern for modern Android.</p></div>
+      <div class="tlitem"><span class="v">PHASE 3 · v1.6.0–1.6.2</span><b>Telemetry era</b><p>20 Hz WebSocket telemetry, session tokens, OTA rollback, browser-driven ESC wizard, home Wi-Fi join.</p></div>
+      <div class="tlitem"><span class="v">PHASE 4 · v1.6.3–1.6.5</span><b>Hardening</b><p>Cooling + bounded WebSocket writes, 4 s task watchdog, quietest-channel hotspot — and the control lock with calm ARIA.</p></div>
+    </div>
+    <details class="rv" open><summary><span class="tag latest">v1.6.5</span> Control lock &amp; calm ARIA — <b>latest</b></summary><div class="body">
+      Driving/arming now require the admin password (PIN-style lock screen); STOP always open. ARIA discipline: 5 s persistence, 60 s repeat suppression, calm mode. Panel reconnect 1–8 s. App versionCode 165 — the only app version distributed here.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.4</span> Stability pack</summary><div class="body">4 s task watchdog (a wedged loop reboots instead of hanging — suction can never stick). Hotspot picks the quietest of channels 1/6/11 at boot. Watchdog panic resets land in the crash log.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.3</span> Cool &amp; stable</summary><div class="body">Fixed the bare-board symptoms (73 °C die, 24 Hz loop, link flapping): bounded WebSocket writes (50 ms), 5 s server ping, CPU 240→160 MHz, Wi-Fi TX 19.5→15 dBm.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.2</span> Home Wi-Fi &amp; Nova HUD</summary><div class="body">Scan-list based home network join (AP+STA dual mode), hotspot survives; JARVIS theme renamed "Nova HUD" with a refined look, off by default.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.1</span> ESC wizard &amp; idle timeout</summary><div class="body">Browser-driven ESC calibration (the servo-tester procedure, no USB) and an optional suction idle timeout with ARIA warning.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.0</span> Telemetry, tokens, rollback</summary><div class="body">20 Hz WebSocket telemetry, 30-minute session tokens, 8-slot crash log with reset reasons, OTA rollback (anti-brick) with 30 s validation window.</div></details>
+    <details class="rv"><summary><span class="tag">v1.5.x</span> The app saga</summary><div class="body">Vertix Android app born (v1.5.0 JARVIS theme, makers manager), crash-hunt releases 1.5.1–1.5.5, photo password, v1.5.3 compatibility pattern for modern Android.</div></details>
+    <details class="rv"><summary><span class="tag">v1.3–1.4</span> Redesign</summary><div class="body">Professional multi-aspect dashboard redesign, sounds, boot sequence, offline ARIA assistant, drive tuning.</div></details>
+    <details class="rv"><summary><span class="tag">v1.0–1.2</span> Prototype → product</summary><div class="body">First wall climbs, ESC beep protocol decoded, password + OTA foundation, failsafe design.</div></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>VERTIX WB-01 — built at NTTF RNTC Jamshedpur · 2026</span>
+    <span>CAD · firmware · app · site — all in-house <img class="nl" src="assets/img/nttf_logo.png" alt="NTTF logo" style="vertical-align:middle;margin-left:8px"></span>
+  </div>
+</footer>
+<button id="btt" aria-label="Back to top">↑</button>
+<div id="lb" class="hidden" role="dialog" aria-label="Image preview"><img alt="Enlarged preview"></div>
+
+<script>
+/* ---------- reveal on scroll + counters ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const b = e.target, to = +b.dataset.to, t0 = performance.now();
+  (function step(t) { const p = Math.min((t - t0) / 1100, 1); b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+}), { threshold: .6 });
+document.querySelectorAll('[data-to]').forEach(el => cio.observe(el));
+document.querySelectorAll('details .rv, details').forEach(d => io.observe(d));
+/* scroll-spy nav */
+const spyLinks = [...document.querySelectorAll('nav .links a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) spyLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-35% 0px -60% 0px' });
+document.querySelectorAll('main section[id], header.hero[id]').forEach(s => spy.observe(s));
+/* back-to-top */
+const btt = document.getElementById('btt');
+addEventListener('scroll', () => btt.classList.toggle('show', scrollY > 600), { passive: true });
+btt.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+/* lightbox */
+const lb = document.getElementById('lb'), lbimg = lb.querySelector('img');
+document.querySelectorAll('.gal img, .refimg img, .campus figure img').forEach(im => {
+  im.style.cursor = 'zoom-in';
+  im.addEventListener('click', () => { lbimg.src = im.currentSrc || im.src; lb.classList.remove('hidden'); });
+});
+lb.addEventListener('click', () => lb.classList.add('hidden'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.add('hidden'); });
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { STLLoader } from 'three/addons/STLLoader.js';
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loader = new STLLoader();
+const MAT = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6, metalness: .1 }, o));
+
+/* =====================================================================
+   PART FRAME -> ASSEMBLY FRAME (mm, from wallbot_cad.py)
+   STLs are exported in print frame (each part's z reset to 0).
+   Assembly: plate underside z=0 (wall face), duct base +2.5, spider +68,
+   holders +2.5 (x/y baked at front position y=+120; rear pair = y-240).
+   ===================================================================== */
+const SHIFT = { plate_front: [0,0,0], plate_rear: [0,0,0], duct: [0,0,2.5], motor_spider: [0,0,68] };
+const MODELS = {
+  plate_front: 'models/plate_front.stl',
+  plate_rear:  'models/plate_rear.stl',
+  duct:        'models/duct.stl',
+  motor_spider:'models/motor_spider.stl',
+  holder_r:    'models/n20_holder_right.stl',
+  holder_l:    'models/n20_holder_left.stl'
+};
+function loadSTL(key) {
+  return new Promise((res, rej) => loader.load(MODELS[key], g => res(g), undefined, rej));
+}
+/* dummy component geometry, straight from wallbot_cad.py dummies() */
+function mm(s) { return s / 1000; }
+function buildDummyRobot(mats, forHero) {
+  const g = new THREE.Group();
+  const S = 1; /* mm space here; caller scales the whole group */
+  const add = (mesh, x, y, z, parent) => { mesh.position.set(x, y, z); (parent || g).add(mesh); return mesh; };
+
+  /* A2212 bell (r13.85 z42..68) + shaft (r4 z24..42) */
+  const motor = new THREE.Group();
+  add(new THREE.Mesh(new THREE.CylinderGeometry(13.85, 13.85, 26, 28), mats.bell), 0, 0, 55, motor);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(13.9, 13.9, 1.6, 28), mats.goldRing), 0, 0, 67.4, motor);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 18, 16), mats.steel), 0, 0, 33, motor);
+  g.add(motor);
+
+  /* 8in prop: hub + 2 pitched blades + motion disc */
+  const prop = new THREE.Group();
+  add(new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 6, 20), mats.dark), 0, 0, 30, prop);
+  const bladeGeo = new THREE.BoxGeometry(92, 17, 1.6);
+  const b1 = new THREE.Mesh(bladeGeo, mats.blade); b1.position.set(53, 0, 30); b1.rotation.x = .45; prop.add(b1);
+  const b2 = new THREE.Mesh(bladeGeo, mats.blade); b2.geometry = bladeGeo.clone().rotateZ(Math.PI); b2.position.set(-53, 0, 30); b2.rotation.x = .45; prop.add(b2);
+  if (forHero) {
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(101.6, 40),
+      new THREE.MeshBasicMaterial({ color: 0xF2C230, transparent: true, opacity: .05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    disc.position.z = 30.8; prop.add(disc); prop.userData.disc = disc;
+  }
+  g.add(prop);
+
+  /* 4x N20 motors (box 24.2x12x10 @ x±94.9, y±120, z 14..24) + can */
+  const n20s = [];
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const m = new THREE.Group();
+    add(new THREE.Mesh(new THREE.BoxGeometry(24.2, 12, 10), mats.dark), sx * 94.9, sy * 120, 19, m);
+    add(new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 24, 16).rotateZ(Math.PI / 2), mats.motorCan), sx * 95, sy * 120, 19, m);
+    g.add(m); n20s.push(m);
+  }
+
+  /* 4x wheels 44x17 @ (±116.5, ±120, 19), axle along X */
+  const wheels = [];
+  const tireGeo = new THREE.CylinderGeometry(22, 22, 17, 26).rotateZ(Math.PI / 2);
+  const hubGeo = new THREE.CylinderGeometry(9, 9, 17.4, 18).rotateZ(Math.PI / 2);
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const w = new THREE.Group();
+    add(new THREE.Mesh(tireGeo, mats.tire), sx * 116.5, sy * 120, 19, w);
+    add(new THREE.Mesh(hubGeo, mats.hub), sx * 116.5, sy * 120, 19, w);
+    g.add(w); wheels.push(w);
+  }
+
+  /* electronics bay (rear): ESP32 + shield, 2x TB6612, ESC */
+  const addBoard = (w, d, h, x, y, z) => add(new THREE.Mesh(new THREE.BoxGeometry(w, d, h), mats.board), x, y, z);
+  addBoard(52, 28, 12, -24, -150, 13.5);
+  add(new THREE.Mesh(new THREE.BoxGeometry(15, 15, 6), mats.steel), -38, -158, 22.5);
+  addBoard(21, 20, 4, -74.5, -154, 9.5);
+  addBoard(21, 20, 4, -74.5, -133.5, 9.5);
+  addBoard(45, 24, 10, 42.5, -150, 8);
+  add(new THREE.Mesh(new THREE.BoxGeometry(30, 12, 1.2), mats.goldRing), 42.5, -150, 13.6);
+
+  if (forHero) {
+    /* antenna mast + LED tip on the ESP32 corner */
+    const mast = new THREE.Group();
+    add(new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 60, 8), mats.steel), -46, -164, 49.5, mast);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(4.4, 12, 12), mats.led);
+    add(led, -46, -164, 81.5, mast);
+    g.add(mast);
+    return { g, prop, wheels, led, mast };
+  }
+  return { g, prop, wheels };
+}
+
+/* =====================================================================
+   INTERACTIVE CAD VIEWER (lazy: builds when the section is visible)
+   ===================================================================== */
+(function viewer() {
+  const vp = document.getElementById('vviewport');
+  if (!vp) return;
+  let built = false;
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !built) { built = true; io.disconnect(); build(); } }, { threshold: .05 });
+  io.observe(vp);
+
+  async function build() {
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+    catch (e) { vp.innerHTML = '<p style="padding:24px;color:var(--dim)">WebGL unavailable — CAD renders are shown in the sections below.</p>'; return; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(vp.clientWidth, vp.clientHeight, false);
+    vp.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(42, vp.clientWidth / vp.clientHeight, 1, 4000);
+    const controls = new OrbitControls(cam, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = .08;
+
+    scene.add(new THREE.AmbientLight(0xffffff, .85));
+    const d1 = new THREE.DirectionalLight(0xffffff, 2.0); d1.position.set(260, 340, 420); scene.add(d1);
+    const d2 = new THREE.DirectionalLight(0x8fb8ff, .8); d2.position.set(-340, -160, 220); scene.add(d2);
+
+    /* chassis from the real STLs at assembly positions */
+    const matsV = {
+      plate: MAT(0xc9d2dc, { roughness: .5, metalness: .05 }), duct: MAT(0xF2C230, { roughness: .35, metalness: .45 }),
+      spider: MAT(0x98a3b0, { roughness: .55 }), holder: MAT(0x828d9a, { roughness: .55 }),
+      bell: MAT(0x2b3440, { roughness: .4, metalness: .5 }), goldRing: MAT(0xF2C230, { roughness: .35, metalness: .5 }),
+      steel: MAT(0xb9c2cc, { roughness: .35, metalness: .75 }), dark: MAT(0x2e3742, { roughness: .5 }),
+      motorCan: MAT(0x39434f, { roughness: .45, metalness: .4 }), tire: MAT(0x14181d, { roughness: .95 }),
+      hub: MAT(0x55606c, { roughness: .5 }), board: MAT(0x1d3a26, { roughness: .6 }), blade: MAT(0x222a34, { roughness: .45, side: THREE.DoubleSide }),
+      led: new THREE.MeshStandardMaterial({ color: 0x3ECF8E, emissive: 0x1d8f5f, emissiveIntensity: 1.2 })
+    };
+    const partNames = [
+      ['plate_front', 'Front plate', matsV.plate], ['plate_rear', 'Rear plate', matsV.plate],
+      ['duct', 'Suction duct', matsV.duct], ['motor_spider', 'Motor spider', matsV.spider],
+      ['holder_r', 'N20 holder (R, front)', matsV.holder], ['holder_l', 'N20 holder (L, front)', matsV.holder]
+    ];
+    const groups = [];
+    const geos = {};
+    await Promise.all(Object.keys(MODELS).map(async k => { geos[k] = await loadSTL(k); }));
+    for (const [key, label, mat] of partNames) {
+      const grp = new THREE.Group(); grp.name = label;
+      const mesh = new THREE.Mesh(geos[key], mat);
+      const sh = SHIFT[key] || [0, 0, 0];
+      mesh.position.set(...sh); grp.add(mesh);
+      if (key === 'holder_r' || key === 'holder_l') {
+        const rear = new THREE.Mesh(geos[key], mat);
+        rear.position.set(sh[0], sh[1] - 240, sh[2]); grp.add(rear);
+      }
+      scene.add(grp); groups.push(grp);
+    }
+    const d = buildDummyRobot(matsV, false);
+    d.g.name = 'A2212 + prop · N20 motors · wheels · electronics';
+    scene.add(d.g); groups.push(d.g);
+
+    /* explode dirs = part centre - assembly centre */
+    const C = new THREE.Vector3(0, 0, 34);
+    for (const grp of groups) {
+      const b = new THREE.Box3().setFromObject(grp); b.getCenter(new THREE.Vector3());
+      grp.userData.dir = b.getCenter(new THREE.Vector3()).sub(C).normalize();
+    }
+    /* auto-frame */
+    const sph = new THREE.Box3().setFromObject(scene).getBoundingSphere(new THREE.Sphere());
+    const dir = new THREE.Vector3(1.25, .95, 1.35).normalize();
+    cam.position.copy(sph.center.clone().add(dir.multiplyScalar(sph.radius * 2.5)));
+    controls.target.copy(sph.center);
+    document.getElementById('vReset').onclick = () => { cam.position.copy(sph.center.clone().add(new THREE.Vector3(1.25, .95, 1.35).normalize().multiplyScalar(sph.radius * 2.5))); controls.target.copy(sph.center); document.getElementById('vExp').value = 0; exploded = 0; };
+    addEventListener('resize', () => { cam.aspect = vp.clientWidth / vp.clientHeight; cam.updateProjectionMatrix(); renderer.setSize(vp.clientWidth, vp.clientHeight, false); });
+
+    let exploded = 0;
+    document.getElementById('vExp').oninput = e => { exploded = e.target.value / 100; };
+    const clock = new THREE.Clock();
+    (function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), .05);
+      controls.autoRotate = document.getElementById('vRot').checked && !RM;
+      controls.autoRotateSpeed = 1.1;
+      controls.update();
+      for (const grp of groups) grp.position.copy(grp.userData.dir).multiplyScalar(exploded * sph.radius * .9);
+      renderer.render(scene, cam);
+    })();
+  }
+})();
+
+/* =====================================================================
+   HERO: the real CAD assembly, alive — drives the wall, fan spinning,
+   suction stream, Wi-Fi link to a floating phone. Blends into #0B0D10.
+   ===================================================================== */
+(function heroScene() {
+  const hero = document.querySelector('header.hero'), stage = document.getElementById('heroStage');
+  if (!stage || RM) { if (stage) stage.remove(); return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+  catch (e) { stage.remove(); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0B0D10, 11, 26);
+
+  /* wall that the robot climbs — same tone as the page background */
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(46, 22),
+    new THREE.MeshStandardMaterial({ color: 0x0d1117, roughness: 1, metalness: 0 }));
+  scene.add(wall);
+  const grid = new THREE.GridHelper(26, 26, 0x1c2736, 0x141c27);
+  grid.rotation.x = Math.PI / 2; grid.position.z = .001; scene.add(grid);
+
+  scene.add(new THREE.AmbientLight(0xbfd0e8, .5));
+  const key = new THREE.DirectionalLight(0xdfe8ff, 1.35); key.position.set(3.5, -3.5, 11); scene.add(key);
+  const rim = new THREE.PointLight(0x3D8BFD, .55, 34); rim.position.set(-7, 3, 7); scene.add(rim);
+  const warm = new THREE.PointLight(0xF2C230, .45, 26); warm.position.set(7.5, 2.5, 4); scene.add(warm);
+
+  /* materials shared with the dummy-part builder (mm space; robot scaled later) */
+  const matsH = {   /* hero-tuned: readable against the dark wall, gold duct as the accent */
+    plate: MAT(0x5a6675, { roughness: .5, metalness: .12 }), duct: MAT(0xe0ac24, { roughness: .35, metalness: .5 }),
+    spider: MAT(0x6b7885, { roughness: .55 }), holder: MAT(0x5e6a76, { roughness: .55 }),
+    bell: MAT(0x2e3844, { roughness: .4, metalness: .5 }), goldRing: MAT(0xd9a521, { roughness: .35, metalness: .5 }),
+    steel: MAT(0x9aa5b1, { roughness: .35, metalness: .7 }), dark: MAT(0x2e3844, { roughness: .5 }),
+    motorCan: MAT(0x39434f, { roughness: .45, metalness: .4 }), tire: MAT(0x1a1f26, { roughness: .9 }),
+    hub: MAT(0x56616d, { roughness: .5 }), board: MAT(0x1f4128, { roughness: .6 }), blade: MAT(0x2a333d, { roughness: .45, side: THREE.DoubleSide }),
+    led: new THREE.MeshStandardMaterial({ color: 0x3ECF8E, emissive: 0x2ee59d, emissiveIntensity: 1.8 })
+  };
+
+  const cam = new THREE.PerspectiveCamera(40, 1, .1, 80);
+  const BASE = new THREE.Vector3(0, 0, 0), lookAt = new THREE.Vector3(0, 0, 0);
+  function size() {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    renderer.setSize(W, H, false);
+    renderer.domElement.style.width = W + 'px';
+    renderer.domElement.style.height = H + 'px';
+    cam.aspect = W / H;
+    if (cam.aspect < .8) { BASE.set(3.1, -1.7, 6.2); lookAt.set(2.05, .12, 0); }   // portrait: frame the action column
+    else { BASE.set(1.4, -3.1, 6.3); lookAt.set(1.6, .12, 0); }                    // desktop: 3/4 from the room side
+    cam.position.copy(BASE);
+    cam.updateProjectionMatrix();
+  }
+  size(); addEventListener('resize', size);
+  let mx = 0, my = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+
+  /* build robot from real STLs + dummies */
+  const bot = new THREE.Group(); scene.add(bot);
+  let prop, wheels, led, builtOK = false;
+  Promise.all(Object.keys(MODELS).map(async k => [k, await loadSTL(k).catch(() => null)]))
+    .then(entries => {
+      const g = Object.fromEntries(entries.filter(([, v]) => v));
+      if (!g.plate_front || !g.duct) return;
+      const put = (geo, mat, key, xy) => {
+        const m = new THREE.Mesh(geo, mat);
+        const sh = SHIFT[key] || [0, 0, 0];
+        m.position.set(sh[0], (xy ? xy : 0) + sh[1], sh[2]); bot.add(m);
+      };
+      put(g.plate_front, matsH.plate, 'plate_front');
+      put(g.plate_rear, matsH.plate, 'plate_rear');
+      put(g.duct, matsH.duct, 'duct');
+      put(g.motor_spider, matsH.spider, 'motor_spider');
+      put(g.holder_r, matsH.holder, 'holder_r');
+      put(g.holder_l, matsH.holder, 'holder_l');
+      put(g.holder_r, matsH.holder, 'holder_r', -240);
+      put(g.holder_l, matsH.holder, 'holder_l', -240);
+      const d = buildDummyRobot(matsH, true);
+      d.g.children.forEach(c => bot.add(c));
+      prop = d.prop; wheels = d.wheels; led = d.led;
+      bot.scale.setScalar(.004);
+      builtOK = true;
+    });
+
+  /* lap path on the wall (wall units) */
+  const PTS = [[1.45, -.4], [1.45, .85], [2.8, .85], [2.8, -.4]];
+  const SEG = []; let TOT = 0;
+  for (let i = 0; i < 4; i++) { const a = PTS[i], b = PTS[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]); SEG.push({ a, b, L }); TOT += L; }
+  let along = TOT * .35;
+  function placeBot(dt) {
+    along = (along + dt * .42) % TOT;
+    let dd = along, seg = null;
+    for (const s of SEG) { if (dd <= s.L) { seg = s; break; } dd -= s.L; }
+    const t = dd / seg.L;
+    bot.position.set(seg.a[0] + (seg.b[0] - seg.a[0]) * t, seg.a[1] + (seg.b[1] - seg.a[1]) * t, 0);
+    bot.rotation.z = Math.atan2(seg.b[1] - seg.a[1], seg.b[0] - seg.a[0]) - Math.PI / 2;
+    if (wheels && wheels.length) for (const w of wheels) w.rotation.x += dt * 3.0;
+  }
+
+  /* phone controller with a real mini-dashboard on screen */
+  const phone = new THREE.Group(); phone.position.set(3.05, 1.08, 2.0); phone.rotation.y = -.3; scene.add(phone);
+  phone.add(new THREE.Mesh(new THREE.BoxGeometry(.62, 1.26, .07), MAT(0x10151c, { roughness: .3 })));
+  const ui = document.createElement('canvas'); ui.width = 256; ui.height = 520;
+  const c2 = ui.getContext('2d');
+  c2.fillStyle = '#0d1117'; c2.fillRect(0, 0, 256, 520);
+  c2.fillStyle = '#151b24'; c2.fillRect(0, 0, 256, 64);
+  c2.fillStyle = '#3ECF8E'; c2.beginPath(); c2.arc(24, 32, 7, 0, 7); c2.fill();
+  c2.fillStyle = '#e9edf3'; c2.font = '700 19px sans-serif'; c2.fillText('VERTIX WB-01', 42, 27);
+  c2.fillStyle = '#98a2b3'; c2.font = '500 13px sans-serif'; c2.fillText('connected · 192.168.4.1', 42, 47);
+  const bars = [['SUCTION', '#3D8BFD', .82], ['DRIVE', '#F2C230', .58], ['LINK', '#3ECF8E', .93]];
+  bars.forEach(([n, col, v], i) => {
+    const y = 96 + i * 66;
+    c2.fillStyle = '#98a2b3'; c2.font = '600 12px sans-serif'; c2.fillText(n, 24, y);
+    c2.fillStyle = '#1a2230'; c2.fillRect(24, y + 10, 208, 12);
+    c2.fillStyle = col; c2.fillRect(24, y + 10, 208 * v, 12);
+  });
+  [[64, 388], [192, 388]].forEach(([x, y]) => {
+    c2.strokeStyle = '#2a3442'; c2.lineWidth = 3; c2.beginPath(); c2.arc(x, y, 44, 0, 7); c2.stroke();
+    c2.fillStyle = '#3D8BFD'; c2.beginPath(); c2.arc(x, y, 17, 0, 7); c2.fill();
+  });
+  c2.fillStyle = '#98a2b3'; c2.font = '600 12px sans-serif'; c2.textAlign = 'center';
+  c2.fillText('LEFT DRIVE', 64, 452); c2.fillText('RIGHT DRIVE', 192, 452);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(.5, 1.04),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(ui), transparent: true, opacity: .92 }));
+  scr.position.z = .045; phone.add(scr);
+
+  /* Wi-Fi arcs + packets, anchored to the antenna LED in world space */
+  const fx = new THREE.Group(); scene.add(fx);
+  const arcs = [];
+  for (let i = 0; i < 3; i++) {
+    const a = new THREE.Mesh(new THREE.TorusGeometry(.26 + .22 * i, .016, 6, 24, 1.15),
+      new THREE.MeshBasicMaterial({ color: 0x3ECF8E, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    a.rotation.z = Math.PI / 2 - .575; a.position.set(0, .45, .7); fx.add(a); arcs.push(a);
+  }
+  const pkts = [];
+  for (let i = 0; i < 3; i++) {
+    const p = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0x7db4ff, transparent: true, opacity: .95 }));
+    scene.add(p); pkts.push(p);
+  }
+
+  /* suction particles drawn into the duct (robot-local mm; bot group is scaled 0.004) */
+  const NP = 70, pGeo = new THREE.BufferGeometry();
+  const pPos = new Float32Array(NP * 3), pLife = new Float32Array(NP);
+  function resetP(i, init) {
+    const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 90;
+    pPos[i * 3] = Math.cos(a) * r; pPos[i * 3 + 1] = Math.sin(a) * r;
+    pPos[i * 3 + 2] = init ? 120 + Math.random() * 220 : 360 + Math.random() * 120;
+    pLife[i] = 0;
+  }
+  for (let i = 0; i < NP; i++) resetP(i, true);
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  /* NOTE: PointsMaterial size is NOT affected by the parent's scale — size is in world units */
+  const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({
+    color: 0x7db4ff, size: .075, sizeAttenuation: true, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false
+  }));
+  bot.add(pts);
+
+  /* visibility gates */
+  let visible = true, t = 0;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+  const clock = new THREE.Clock();
+  const ledW = new THREE.Vector3();
+
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!visible || document.hidden) return;
+    const dt = Math.min(clock.getDelta(), .05);
+    t += dt;
+    placeBot(dt);
+    if (prop) {
+      prop.rotation.z -= dt * 22;
+      if (prop.userData.disc) prop.userData.disc.material.opacity = .035 + .025 * Math.abs(Math.sin(t * 9));
+    }
+    if (led) {
+      led.material.emissiveIntensity = 1.3 + .7 * Math.sin(t * 4);
+      led.getWorldPosition(ledW); fx.position.copy(ledW);
+    }
+    phone.position.y = 1.08 + Math.sin(t * 1.1) * .1;
+    phone.rotation.z = Math.sin(t * .9) * .04;
+    scr.material.opacity = .88 + .08 * Math.sin(t * 2.2);
+    phone.visible = cam.aspect >= .8;
+    arcs.forEach((a, i) => {
+      const p = (t * .55 + i / 3) % 1;
+      a.scale.setScalar(.55 + p * 1.6);
+      a.material.opacity = (1 - p) * .75;
+    });
+    pkts.forEach((p, i) => {
+      const u = (t * .45 + i / 3) % 1;
+      p.position.lerpVectors(phone.position, ledW, u);
+      p.position.z += Math.sin(u * Math.PI) * .5;
+      p.material.opacity = .25 + .75 * Math.sin(u * Math.PI);
+    });
+    const arr = pGeo.attributes.position.array;
+    for (let i = 0; i < NP; i++) {
+      pPos[i * 3] -= pPos[i * 3] * .5 * dt; pPos[i * 3 + 1] -= pPos[i * 3 + 1] * .5 * dt;
+      pPos[i * 3 + 2] -= (160 + pLife[i] * 220) * dt;
+      pLife[i] += dt;
+      if (pPos[i * 3 + 2] < 55) resetP(i, false);
+    }
+    pGeo.attributes.position.needsUpdate = true;
+    cam.position.set(BASE.x + mx * .35, BASE.y - my * .28, BASE.z);
+    cam.lookAt(lookAt);
+    renderer.render(scene, cam);
+  }
+  tick();
+})();
+</script>
+
+<script>
+/* ================= VAULT (wb-vault-3): per-member private access codes ================= */
+const $ = s => document.querySelector(s);
+const B = {
+  b64d: s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)),
+  b64e: u8 => btoa(String.fromCharCode(...u8))
+};
+const enc = new TextEncoder();
+let V = null, VLOAD = null;
+function loadVault() {           /* fetched on demand — 23 MB, only when someone actually unlocks */
+  if (V) return Promise.resolve(V);
+  if (!VLOAD) VLOAD = fetch('vault/secrets.enc.json')
+    .then(r => r.ok ? r.json() : null)
+    .then(j => { V = j; return j; })
+    .catch(() => null);
+  return VLOAD;
+}
+
+async function deriveKey(code, saltB64, iters) {
+  const km = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: B.b64d(saltB64), iterations: iters },
+    km, { name: 'AES-GCM', length: 256 }, false, ['decrypt', 'encrypt']);
+}
+async function dec(key, ivB64, ctB64, raw) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: B.b64d(ivB64) }, key, B.b64d(ctB64));
+  return raw ? new Uint8Array(pt) : new TextDecoder().decode(pt);
+}
+let PAYLOAD = null, MEMBER = null, RAWKEY = null;
+const fmt = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+const ERR = $('#vaultErr');
+const FAILK = 'vertix_vault_fails_v3';
+const failGet = () => { try { return +(localStorage.getItem(FAILK) || 0); } catch (e) { return 0; } };
+const failSet = n => { try { localStorage.setItem(FAILK, String(n)); } catch (e) {} };
+
+/* access log (localStorage, 200 entries cap) */
+const LOGK = 'vertix_vault_log_v3';
+const logGet = () => { try { return JSON.parse(localStorage.getItem(LOGK)) || []; } catch (e) { return []; } };
+function logAdd(who, what, meta) {
+  const l = logGet(); l.unshift({ who, what, meta: meta || '', t: new Date().toISOString() });
+  localStorage.setItem(LOGK, JSON.stringify(l.slice(0, 200))); renderLog();
+}
+function renderLog() {
+  const l = logGet();
+  $('#logList').innerHTML = l.length ? l.map(e =>
+    `<div class="row"><b>${e.who.replace(/</g, '&lt;')}</b><span>${e.what}</span>${e.meta ? `<span>${e.meta}</span>` : ''}<span class="t">${new Date(e.t).toLocaleString()}</span></div>`).join('')
+    : '<div class="row"><span>No entries yet.</span></div>';
+}
+renderLog();
+$('#logExport').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(logGet(), null, 2)], { type: 'application/json' }));
+  a.download = 'vertix_vault_access_log.json'; a.click();
+};
+$('#logClear').onclick = () => { localStorage.removeItem(LOGK); renderLog(); };
+
+function openVault() {
+  const S = PAYLOAD;
+  $('#whoAv').textContent = MEMBER.name.split(' ').map(w => w[0]).join('');
+  $('#whoName').textContent = MEMBER.name + ' — ' + MEMBER.role;
+  $('#whoMeta').textContent = 'Authenticated with your personal access code · session is local to this browser';
+  const rows = [['Robot Wi-Fi (SSID)', S.wifi_ssid], ['Robot Wi-Fi password', S.wifi_pw],
+                ['Admin password (lock / OTA / Wi-Fi)', S.admin_pw], ['Recovery key (after 3 fails)', S.recovery_key]];
+  $('#secretList').innerHTML = rows.map(([k, v]) =>
+    `<div class="secret"><div><div class="k">${k}</div><code>${v.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></div><button class="btn small" data-cp="${v.replace(/"/g, '&quot;')}">Copy</button></div>`).join('');
+  document.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.dataset.cp); b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy', 1200); });
+  $('#fwMeta').textContent = fmt(S.files.firmware.size);
+  $('#fwMeta2').textContent = fmt(S.files.firmware.size);
+  $('#vaultBox').classList.add('hidden');
+  const open = $('#vaultOpen'); open.classList.remove('hidden'); open.classList.add('pulse');
+  setTimeout(() => open.classList.remove('pulse'), 700);
+  document.querySelectorAll('[data-vault-dl]').forEach(b => { b.textContent = 'Download'; b.disabled = false; });
+  open.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('#vaultLock').onclick = () => {
+  PAYLOAD = null; MEMBER = null; RAWKEY = null;
+  $('#vaultOpen').classList.add('hidden'); $('#vaultBox').classList.remove('hidden');
+  $('#vaultPin').value = ''; ERR.textContent = '';
+  document.querySelectorAll('[data-vault-dl]').forEach(b => { b.textContent = 'Locked 🔒'; b.disabled = true; });
+};
+$('#vaultGo').onclick = async () => {
+  if (!V) {
+    ERR.style.color = 'var(--dim)';
+    ERR.textContent = 'Fetching encrypted vault… (~23 MB, one-time per visit)';
+    await loadVault();
+    if (!V) { ERR.style.color = 'var(--err)'; ERR.textContent = 'Vault data not found.'; return; }
+  }
+  const code = $('#vaultPin').value.trim();
+  if (!code) { ERR.style.color = 'var(--amber)'; ERR.textContent = 'Enter your access code.'; return; }
+  ERR.style.color = 'var(--dim)'; ERR.textContent = 'Decrypting…';
+  try {
+    let dataKeyRaw = null; MEMBER = null;
+    for (const m of V.members) {
+      try {
+        const k = await deriveKey(code, V.kdf.salt, V.kdf.iters);
+        dataKeyRaw = await dec(k, m.iv, m.ct, true);
+        MEMBER = m; break;
+      } catch (e) {}
+    }
+    if (!MEMBER) throw new Error('no wrap matched');
+    if (MEMBER.id === 'rec' && failGet() < 3) {
+      ERR.style.color = 'var(--amber)';
+      ERR.textContent = 'Recovery unlocks only after 3 failed attempts — forgot your code?';
+      logAdd('unknown', 'recovery key tried too early', '');
+      $('#vaultBox').classList.add('shake'); setTimeout(() => $('#vaultBox').classList.remove('shake'), 380);
+      return;
+    }
+    RAWKEY = dataKeyRaw;
+    const dataKey = await crypto.subtle.importKey('raw', dataKeyRaw, 'AES-GCM', false, ['decrypt']);
+    PAYLOAD = JSON.parse(await dec(dataKey, V.data.iv, V.data.ct));
+    ERR.textContent = '';
+    failSet(0);
+    openVault();
+    logAdd(MEMBER.id === 'rec' ? 'RECOVERY KEY' : MEMBER.name + ' (' + MEMBER.role + ')',
+           'vault unlocked', MEMBER.id === 'rec' ? 'master recovery key' : 'personal access code');
+  } catch (e) {
+    const n = failSet(failGet() + 1) || failGet() + 1;
+    ERR.style.color = 'var(--err)';
+    ERR.textContent = 'Access denied — code not recognized.' + (failGet() >= 2 ? ' (After 3 failed attempts the team recovery key works.)' : '');
+    logAdd('unknown', 'failed unlock attempt', '');
+    $('#vaultBox').classList.add('shake'); setTimeout(() => $('#vaultBox').classList.remove('shake'), 380);
+  }
+};
+$('#vaultPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#vaultGo').click(); });
+async function dl2(name, btn) {
+  if (!PAYLOAD || !RAWKEY) { location.hash = '#vault'; $('#vaultPin').focus(); return; }
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Decrypting…';
+  try {
+    const it = PAYLOAD.files[name];
+    const dataKey = await crypto.subtle.importKey('raw', RAWKEY, 'AES-GCM', false, ['decrypt']);
+    const u8 = await dec(dataKey, it.iv, it.ct, true);
+    const url = URL.createObjectURL(new Blob([u8], { type: it.mime }));
+    const a = document.createElement('a'); a.href = url; a.download = it.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    btn.textContent = 'Saved ✓';
+    logAdd(MEMBER.name + ' (' + MEMBER.role + ')', 'downloaded ' + it.name, fmt(it.size));
+  } catch (e) { btn.textContent = 'Error'; }
+  setTimeout(() => { btn.textContent = 'Download'; btn.disabled = false; }, 2200);
+}
+document.querySelectorAll('[data-vault-dl]').forEach(b => b.onclick = () => dl2(b.dataset.vaultDl, b));
+</script>
+
+</body>
+</html>

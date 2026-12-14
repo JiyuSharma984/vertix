@@ -1,0 +1,13 @@
+{
+  "name": "VERTIX WB-01 — Wall-Climbing Robot",
+  "short_name": "VERTIX",
+  "description": "Wall-climbing robot project site — NTTF RNTC Jamshedpur",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0B0D10",
+  "theme_color": "#0B0D10",
+  "icons": [
+    { "src": "assets/img/vertix_icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
