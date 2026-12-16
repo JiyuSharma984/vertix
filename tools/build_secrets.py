@@ -34,8 +34,13 @@ MEMBERS = [
 # same rule as the robot firmware) — wrapped like a 5th member
 RECOVERY = ("rec", "RECOVERY KEY", "Master recovery key")
 RECOVERY_CODE = "JiyaSharma"
-FW_PATH = "/home/user/Wallbot_Firmware_v1.6.5.zip"
-FW_NAME = "Wallbot_Firmware_v1.6.5.zip"
+# every confidential artifact the vault must carry
+CONF_FILES = [
+    ("/home/user/Wallbot_Firmware_v1.6.5.zip", "Wallbot_Firmware_v1.6.5.zip", "application/zip"),
+    ("/home/user/Wallbot_Firmware_v1.2.0.zip", "Wallbot_Firmware_v1.2.0.zip", "application/zip"),
+    ("/home/user/Wallbot_Firmware_Source_v1.6.5.zip", "Wallbot_Firmware_Source_v1.6.5.zip", "application/zip"),
+    ("/home/user/WALLBOT-PROJECT-CONFIDENTIAL.md", "WALLBOT-PROJECT-CONFIDENTIAL.md", "text/markdown"),
+]
 ITERS = 200_000
 
 b64 = lambda b: base64.b64encode(b).decode()
@@ -62,23 +67,33 @@ def main():
         "note": "Site vault wb-vault-3 · codes are private per-member, issued by the leader",
     }
 
-    with open(FW_PATH, "rb") as f:
-        fw = f.read()
-    print(f"firmware: {FW_PATH} ({len(fw):,} B)")
+    blobs = {}
+    for path, name, mime in CONF_FILES:
+        with open(path, "rb") as f:
+            blobs[name] = (f.read(), mime)
+        print(f"  confidential: {name} ({len(blobs[name][0]):,} B)")
 
     salt = get_random_bytes(16)
     data_key = get_random_bytes(32)
 
-    # firmware blob: AES-256-GCM(data_key) -> base64 inside the payload JSON
-    fw_iv = get_random_bytes(12)
-    cf = AES.new(data_key, AES.MODE_GCM, nonce=fw_iv)
-    fw_ct, fw_tag = cf.encrypt_and_digest(fw)
-
-    # payload JSON = secrets + files meta + embedded encrypted firmware
+    # every blob: AES-256-GCM(data_key) -> its OWN file directly under vault/
+    # (flat = easy GitHub web upload; each stays <25 MB; fetched lazily on download)
+    vault_dir = os.path.join(ROOT, "vault")
+    os.makedirs(vault_dir, exist_ok=True)
     payload = dict(secrets)
-    payload["files"] = {"firmware": {"name": FW_NAME, "mime": "application/zip",
-                                     "size": len(fw), "iv": b64(fw_iv), "ct": b64(fw_ct + fw_tag)}}
+    payload["files"] = {}
+    for name, (blob, mime) in blobs.items():
+        iv = get_random_bytes(12)
+        c = AES.new(data_key, AES.MODE_GCM, nonce=iv)
+        ct, tag = c.encrypt_and_digest(blob)
+        safe = name.replace(".", "_").replace("-", "_")
+        furl = safe + ".enc.json"
+        with open(os.path.join(vault_dir, safe + ".enc.json"), "w", encoding="utf-8") as f:
+            json.dump({"name": name, "mime": mime, "size": len(blob), "iv": b64(iv), "ct": b64(ct + tag)}, f, separators=(",", ":"))
+        payload["files"][name] = {"name": name, "mime": mime, "size": len(blob), "url": furl}
     payload_bytes = json.dumps(payload).encode()
+
+    # per-file self-test happens after member-1 decrypt below
 
     # vault.data = AES-256-GCM(data_key) over the payload JSON (no AAD — WebCrypto-safe)
     iv = get_random_bytes(12)
@@ -117,20 +132,24 @@ def main():
     full_ct = base64.b64decode(vault["data"]["ct"])
     pt = d2.decrypt_and_verify(full_ct[:-16], full_ct[-16:])
     check = json.loads(pt.decode("utf-8", "strict"))
-    assert check["files"]["firmware"]["size"] == len(fw), "payload size mismatch"
     assert check["admin_pw"] == "nttf-ota", "payload secrets missing"
-    # round-trip the firmware blob too
-    fit = check["files"]["firmware"]
-    d3 = AES.new(dk, AES.MODE_GCM, nonce=base64.b64decode(fit["iv"]))
-    fct = base64.b64decode(fit["ct"])
-    fw_back = d3.decrypt_and_verify(fct[:-16], fct[-16:])
-    assert fw_back == fw, "firmware round-trip mismatch"
+    assert set(check["files"].keys()) == set(blobs.keys()), "payload file set mismatch"
+    # round-trip EVERY confidential blob from its own encrypted file
+    for name, (blob, mime) in blobs.items():
+        meta = check["files"][name]
+        assert meta["size"] == len(blob), f"size mismatch {name}"
+        with open(os.path.join(vault_dir, meta["url"]), "r", encoding="utf-8") as f:
+            fit = json.load(f)
+        d3 = AES.new(dk, AES.MODE_GCM, nonce=base64.b64decode(fit["iv"]))
+        fct = base64.b64decode(fit["ct"])
+        assert d3.decrypt_and_verify(fct[:-16], fct[-16:]) == blob, f"round-trip mismatch {name}"
+    fw_back = blobs["Wallbot_Firmware_v1.6.5.zip"][0]
     rec = next(m for m in members if m["id"] == "rec")
     rk = PBKDF2(RECOVERY_CODE, salt, dkLen=32, count=ITERS, hmac_hash_module=SHA256)
     rct = base64.b64decode(rec["ct"])
     d4 = AES.new(rk, AES.MODE_GCM, nonce=base64.b64decode(rec["iv"]))
     assert d4.decrypt_and_verify(rct[:-16], rct[-16:]) == data_key, "recovery wrap mismatch"
-    print(f"self-test: member-1 wrap OK, payload {len(pt):,} B, firmware {len(fw_back):,} B round-trip verified, recovery wrap OK")
+    print(f"self-test: member-1 wrap OK, payload {len(pt):,} B, {len(blobs)} confidential files round-trip verified ({len(fw_back):,} B firmware), recovery wrap OK")
 
     print(f"vault -> {out} ({os.path.getsize(out):,} B)  ver={vault['ver']}")
 

@@ -13,11 +13,12 @@
   <meta property="og:site_name" content="VERTIX WB-01">
   <meta property="og:title" content="VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur">
   <meta property="og:description" content="Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates — built in-house by four students.">
-  <meta property="og:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.png">
+  <meta property="og:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VERTIX WB-01 — Wall-Climbing Robot">
   <meta name="twitter:description" content="Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates — built by four students at NTTF RNTC Jamshedpur.">
-  <meta name="twitter:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.png">
+  <meta name="twitter:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
+<link rel="preload" as="image" href="assets/img/mockup_hero.jpg" fetchpriority="high">
 <link rel="icon" href="assets/img/vertix_icon.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#05060A">
@@ -50,6 +51,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:700;letter-spacing:-.02em}
 h2.sec{font-size:clamp(34px,5vw,54px);margin:12px 0 14px;line-height:1.04}
 p.lead{color:var(--dim);font-size:clamp(15px,2vw,17px);max-width:740px;margin:0 0 38px}
 section{padding:110px 0;position:relative}
+main section{content-visibility:auto;contain-intrinsic-size:auto 900px}
 section + section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1200px,92%);height:1px;
   background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
 /* ---------- buttons ---------- */
@@ -78,7 +80,8 @@ nav .links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
 /* ---------- hero ---------- */
 header.hero{position:relative;min-height:94vh;display:flex;align-items:center;overflow:hidden;padding:130px 0 90px}
 .herobg{position:absolute;inset:-6% 0;z-index:1;will-change:transform}
-.herobg img{width:100%;height:100%;object-fit:cover;object-position:72% center;transform:scale(1.06)}
+.herobg img{width:100%;height:100%;object-fit:cover;object-position:72% center;transform:scale(1.06);opacity:0;transition:opacity .8s ease}
+.herobg img.ld{opacity:1}
 .hero .shade{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(90deg,rgba(5,6,10,.95) 0%,rgba(5,6,10,.82) 28%,rgba(5,6,10,.42) 55%,rgba(5,6,10,.18) 78%,rgba(5,6,10,.35) 100%),
              linear-gradient(180deg,rgba(5,6,10,.6) 0%,transparent 30%,transparent 62%,var(--bg) 100%)}
@@ -113,8 +116,8 @@ header.hero{position:relative;min-height:94vh;display:flex;align-items:center;ov
 @keyframes bob{50%{transform:translate(-50%,8px)}}
 @keyframes drop{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes shift{0%,100%{background-position:0 0}50%{background-position:100% 0}}
-@media(max-width:760px){header.hero{min-height:88vh;padding:110px 0 70px}
-  .hero .shade{background:linear-gradient(180deg,rgba(5,6,10,.88) 0%,rgba(5,6,10,.72) 40%,rgba(5,6,10,.82) 100%)}
+@media(max-width:900px){header.hero{min-height:88vh;padding:110px 0 70px}
+  .hero .shade{background:linear-gradient(180deg,rgba(5,6,10,.88) 0%,rgba(5,6,10,.74) 42%,rgba(5,6,10,.86) 100%)}
   .herobg img{object-position:60% center}}
 /* ---------- marquee ---------- */
 .marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(10,13,19,.6);padding:15px 0;position:relative}
@@ -183,7 +186,7 @@ td code{background:rgba(77,163,255,.12);border-radius:6px;padding:2px 7px;font-s
 .campus figure{margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);position:relative}
 .campus img{display:block;width:100%;height:100%;object-fit:cover;min-height:320px}
 .nttfband{display:flex;align-items:center;gap:18px;background:#fff;border-radius:18px;padding:18px 22px;margin-top:18px}
-.nttfband img{height:52px}
+.nttfband img{height:52px;width:auto;min-height:0;object-fit:contain;flex:none}
 .nttfband p{margin:0;color:#3c4657;font-size:12.5px;font-weight:600;line-height:1.45}
 .campus .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
 @media(max-width:520px){.campus .facts{grid-template-columns:1fr 1fr}}
@@ -220,6 +223,13 @@ td code{background:rgba(77,163,255,.12);border-radius:6px;padding:2px 7px;font-s
 .dlcard .meta b{display:block;font-size:14.5px}
 .dlcard .meta > span{color:var(--dim);font-size:12.8px;display:block;overflow:hidden;text-overflow:ellipsis}
 .dlcard .act{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center}
+@media(max-width:520px){
+  .dlcard{flex-wrap:wrap;row-gap:10px}
+  .dlcard .meta{flex:1 1 0;min-width:170px}
+  .dlcard .act{margin-left:0;flex:1 1 100%;padding-left:62px}
+  .dlcard .act .btn{flex:1;justify-content:center}
+  .dlcard .act .vmeta{display:none}
+}
 .pill{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
 .pill.pub{background:rgba(62,207,142,.14);color:var(--ok)}
 .pill.lock{background:rgba(255,93,93,.12);color:var(--err)}
@@ -319,7 +329,7 @@ nav .links a.active{color:#160A02;background:linear-gradient(135deg,#FFA14E,#FF7
 </nav>
 
 <header class="hero" id="hero">
-  <div class="herobg"><img src="assets/img/mockup_hero.png" alt="VERTIX WB-01 climbing a wall — product shot" fetchpriority="high"></div>
+  <div class="herobg"><img id="heroimg" src="assets/img/mockup_hero.jpg" alt="VERTIX WB-01 climbing a wall — product shot" fetchpriority="high" decoding="async"></div>
   <div class="shade"></div>
   <div class="grid"></div>
   <div class="wrap">
@@ -370,10 +380,10 @@ nav .links a.active{color:#160A02;background:linear-gradient(135deg,#FFA14E,#FF7
       </div>
     </div>
     <div class="mocks">
-      <figure class="mock wide rv"><img src="assets/img/mockup_hero.png" alt="VERTIX WB-01 climbing a brushed-metal wall — studio product shot" loading="lazy"><figcaption><b>On the wall.</b> Studio shot — ducted fan, orange spider, four-wheel drive.</figcaption></figure>
+      <figure class="mock wide rv"><img src="assets/img/mockup_hero.jpg" alt="VERTIX WB-01 climbing a brushed-metal wall — studio product shot" loading="lazy"><figcaption><b>On the wall.</b> Studio shot — ducted fan, orange spider, four-wheel drive.</figcaption></figure>
       <div class="mockstack">
-        <figure class="mock tall rv d1"><img src="assets/img/mockup_glass.png" alt="VERTIX WB-01 climbing glass in the workshop" loading="lazy"><figcaption><b>On glass.</b> Suction adhesion works on smooth surfaces too.</figcaption></figure>
-        <figure class="mock tall rv d2"><img src="assets/img/mockup_detail.png" alt="Macro detail of the duct lip and wheel" loading="lazy"><figcaption><b>The 1–2 mm lip gap.</b> Where suction becomes grip.</figcaption></figure>
+        <figure class="mock tall rv d1"><img src="assets/img/mockup_glass.jpg" alt="VERTIX WB-01 climbing glass in the workshop" loading="lazy"><figcaption><b>On glass.</b> Suction adhesion works on smooth surfaces too.</figcaption></figure>
+        <figure class="mock tall rv d2"><img src="assets/img/mockup_detail.jpg" alt="Macro detail of the duct lip and wheel" loading="lazy"><figcaption><b>The 1–2 mm lip gap.</b> Where suction becomes grip.</figcaption></figure>
       </div>
     </div>
     <p class="lead rv" style="margin-top:26px">Full editable STEP + print-ready STLs are in <a href="#downloads">Downloads</a>. Perfboard electronics case and the N20 holder (M3 variant) have their own packages.</p>
@@ -538,7 +548,7 @@ nav .links a.active{color:#160A02;background:linear-gradient(135deg,#FFA14E,#FF7
         <button class="btn pri" id="vaultGo">Unlock</button>
       </div>
       <p id="vaultErr"></p>
-      <p style="color:var(--dim);font-size:12.5px;margin:6px 0 0">Forgot your code? The team <b>master recovery key</b> works after 3 failed attempts — or ask the leader for a new one (<a href="DEPLOY.md">DEPLOY.md</a>).</p>
+      <p style="color:var(--dim);font-size:12.5px;margin:6px 0 0">Forgot your code? Enter any wrong code <b>3 times</b> — that unlocks the <b>master recovery key</b> (anti-theft rule, same as the robot). Leader can reissue codes — see <a href="DEPLOY.md">DEPLOY.md</a>.</p>
     </div>
     <div id="vaultOpen" class="hidden" style="margin-top:8px">
       <div class="who"><div class="av" id="whoAv">–</div><div><b id="whoName">–</b><div style="color:var(--dim);font-size:12.5px" id="whoMeta">–</div></div></div>
@@ -635,6 +645,9 @@ if (hbg && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced
     hbg.style.transform = `translate(${mx * -18}px,${my * -12}px)`;
   }, { passive: true });
 }
+/* hero image fade-in when decoded */
+const himg = document.getElementById('heroimg');
+if (himg) { (himg.decode ? himg.decode() : Promise.resolve()).then(() => himg.classList.add('ld')).catch(() => himg.classList.add('ld')); }
 /* tilt on mockup cards */
 document.querySelectorAll('.mock').forEach(m => {
   m.addEventListener('pointermove', e => {
@@ -655,12 +668,23 @@ const B = {
 };
 const enc = new TextEncoder();
 let V = null, VLOAD = null;
-function loadVault() {           /* fetched on demand — tiny now (~2 KB): keys only, artifacts are separate files */
+function loadVault() {           /* fetched on demand — 2 KB keys (artifacts are separate files) */
   if (V) return Promise.resolve(V);
-  if (!VLOAD) VLOAD = fetch('vault/secrets.enc.json')
-    .then(r => r.ok ? r.json() : null)
-    .then(j => { V = j; return j; })
-    .catch(() => null);
+  if (!VLOAD) VLOAD = (async () => {
+    try {
+      const r = await fetch('vault/secrets.enc.json');
+      if (!r.ok) return null;
+      /* stream with live progress so big/legacy vaults never look "stuck" */
+      const tot = +(r.headers.get('content-length') || 0);
+      if (r.body && tot > 2e6) {
+        const rd = r.body.getReader(); const chunks = []; let got = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length;
+          if (got % 2e5 < value.length) { ERR.textContent = 'Fetching encrypted vault… ' + fmt(got) + (tot ? ' of ' + fmt(tot) : ''); } }
+        V = JSON.parse(new TextDecoder().decode(new Blob(chunks))); return V;
+      }
+      V = await r.json(); return V;
+    } catch (e) { return null; }
+  })();
   return VLOAD;
 }
 async function deriveKey(code, saltB64, iters) {
@@ -756,8 +780,8 @@ $('#vaultGo').onclick = async () => {
     if (!MEMBER) throw new Error('no wrap matched');
     if (MEMBER.id === 'rec' && failGet() < 3) {
       ERR.style.color = 'var(--amber)';
-      ERR.textContent = 'Recovery unlocks only after 3 failed attempts — forgot your code?';
-      logAdd('unknown', 'recovery key tried too early', '');
+      ERR.textContent = 'The master recovery key works only AFTER 3 failed attempts (anti-theft rule) — ' + (3 - failGet()) + ' more to go. Enter your personal code, or keep going with wrong attempts until the gate opens.';
+      logAdd('unknown', 'recovery key tried too early', (3 - failGet()) + ' more attempts needed');
       $('#vaultBox').classList.add('shake'); setTimeout(() => $('#vaultBox').classList.remove('shake'), 380);
       return;
     }
@@ -770,9 +794,13 @@ $('#vaultGo').onclick = async () => {
     logAdd(MEMBER.id === 'rec' ? 'RECOVERY KEY' : MEMBER.name + ' (' + MEMBER.role + ')',
            'vault unlocked', MEMBER.id === 'rec' ? 'master recovery key' : 'personal access code');
   } catch (e) {
+    failSet(failGet() + 1);
     ERR.style.color = 'var(--err)';
-    ERR.textContent = 'Access denied — code not recognized.' + (failGet() >= 2 ? ' (After 3 failed attempts the team recovery key works.)' : '');
-    logAdd('unknown', 'failed unlock attempt', '');
+    const n = failGet();
+    ERR.textContent = 'Access denied — attempt ' + n + ' of 3.' +
+      (n >= 3 ? ' The master recovery key is UNLOCKED now — enter JiyaSharma.' :
+       ' After 3 failed attempts the master recovery key (JiyaSharma) will unlock.');
+    logAdd('unknown', 'failed unlock attempt', 'attempt ' + n + ' of 3');
     $('#vaultBox').classList.add('shake'); setTimeout(() => $('#vaultBox').classList.remove('shake'), 380);
   }
 };
@@ -783,14 +811,20 @@ async function dl2(name, btn) {
   try {
     const it = PAYLOAD.files[name];
     const dataKey = await crypto.subtle.importKey('raw', RAWKEY, 'AES-GCM', false, ['decrypt']);
-    const fr = await fetch(it.url).then(r => r.ok ? r.json() : null);
-    if (!fr) throw new Error('artifact fetch failed');
-    const u8 = await dec(dataKey, fr.iv, fr.ct, true);
-    const url = URL.createObjectURL(new Blob([u8], { type: fr.mime }));
-    const a = document.createElement('a'); a.href = url; a.download = fr.name;
+    let u8, mime, fname;
+    if (it.ct) {                      /* legacy single-file vault: artifact embedded inline */
+      u8 = await dec(dataKey, it.iv, it.ct, true); mime = it.mime; fname = it.name;
+    } else {                          /* split vault: fetch the artifact's own encrypted file */
+      btn.textContent = 'Fetching…';
+      const fr = await fetch('vault/' + it.url).then(r => r.ok ? r.json() : null);
+      if (!fr) throw new Error('artifact fetch failed');
+      u8 = await dec(dataKey, fr.iv, fr.ct, true); mime = fr.mime; fname = fr.name;
+    }
+    const url = URL.createObjectURL(new Blob([u8], { type: mime }));
+    const a = document.createElement('a'); a.href = url; a.download = fname;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
     btn.textContent = 'Saved ✓';
-    logAdd(MEMBER.name + ' (' + MEMBER.role + ')', 'downloaded ' + fr.name, fmt(fr.size));
+    logAdd(MEMBER.name + ' (' + MEMBER.role + ')', 'downloaded ' + fname, fmt(u8.length));
   } catch (e) { btn.textContent = 'Error'; }
   setTimeout(() => { btn.textContent = 'Download'; btn.disabled = false; }, 2200);
 }
