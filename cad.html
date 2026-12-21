@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAD &amp; Geometry — VERTIX WB-01</title>
+<meta name="description" content="Interactive 3D CAD of the VERTIX WB-01 wall-climbing robot — real print-ready geometry, explode view, studio mockups and the dimension sheet.">
+<script>(function(){try{var t=localStorage.getItem('vertix_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/img/vertix_icon.png" type="image/png">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js",
+               "three/addons/": "./vendor/" } }
+</script>
+</head>
+<body id="top">
+<div id="prog"></div>
+
+<nav class="pagebar"><div class="in">
+  <a class="brand" href="index.html">
+    <img class="vi" src="assets/img/vertix_icon.png" alt="VERTIX">
+    <span>VERTIX</span><span class="wb">WB-01</span>
+    <img class="nl" src="assets/img/nttf_logo.png" alt="NTTF">
+  </a>
+  <div class="links">
+    <a href="index.html">HOME</a><a class="active" href="cad.html">CAD</a><a href="specs.html">SPECS</a><a href="team.html">TEAM</a><a href="downloads.html">DOWNLOADS</a><a href="vault.html">VAULT</a><a href="changelog.html">CHANGELOG</a>
+  </div>
+  <button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light / dark theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</div></nav>
+
+<div class="phead">
+  <div class="wrap">
+    <div class="sheet rv"><span>SHEET 02 / 07</span><span class="rule"></span><span>CAD &amp; GEOMETRY · UNITS MM</span></div>
+    <h1 class="rv">Spin it. Zoom it.<br><em>Blow it apart.</em></h1>
+    <p class="lead rv">The real print-ready geometry in true assembly positions, straight from the project's STEP/STL pipeline — plates, duct, spider, A2212 with its 8″ prop, four N20 gear motors, 44 mm wheels.</p>
+    <div class="dim rv" style="max-width:420px"><b>212 MM DUCT</b><span>1–2 MM LIP GAP</span><b>44 MM WHEELS</b></div>
+  </div>
+</div>
+
+<main>
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="vwrap rv">
+      <div class="vbar">
+        <label>Auto-rotate <input type="checkbox" id="vRot" checked></label>
+        <label>Explode <input type="range" id="vExp" min="0" max="100" value="0"></label>
+        <button class="btn small" id="vReset">Reset view</button>
+        <span class="vhint">DRAG · SCROLL · EXPLODE</span>
+      </div>
+      <div id="vviewport"></div>
+      <div class="legend">
+        <span>FRONT &amp; REAR PLATES</span><span>212 MM DUCT</span><span>MOTOR SPIDER</span>
+        <span>A2212 + 8″ PROP</span><span>N20 HOLDERS ×4</span><span>N20 MOTORS ×4</span><span>WHEELS ×4</span><span>ELECTRONICS BAY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="crumb rv">STUDIO MOCKUPS</span>
+    <h2 class="sec rv" style="margin-top:12px">As it should look<br>when it's finished.</h2>
+    <div class="mocks">
+      <figure class="mock wide rv"><img src="assets/img/mockup_hero.jpg" alt="VERTIX WB-01 climbing a brushed-metal wall" loading="lazy"><figcaption><b>FIG. 02-A</b>On the wall — ducted fan, spider, four-wheel drive.</figcaption></figure>
+      <div class="mockstack">
+        <figure class="mock tall rv d1"><img src="assets/img/mockup_glass.jpg" alt="VERTIX WB-01 climbing glass" loading="lazy"><figcaption><b>FIG. 02-B</b>On glass — suction adhesion on smooth surfaces.</figcaption></figure>
+        <figure class="mock tall rv d2"><img src="assets/img/mockup_detail.jpg" alt="Macro of the duct lip" loading="lazy"><figcaption><b>FIG. 02-C</b>The 1–2 mm lip gap — where suction becomes grip.</figcaption></figure>
+      </div>
+    </div>
+    <div class="gal rv">
+      <figure><img src="assets/img/03_underside_iso.png" alt="Underside render" loading="lazy"><figcaption>FIG. 02-D — UNDERSIDE · LIP / SPIDER / WHEEL LINE</figcaption></figure>
+      <figure><img src="assets/img/04_half_section.png" alt="Half section render" loading="lazy"><figcaption>FIG. 02-E — HALF SECTION · PLATE STACK &amp; SHROUD</figcaption></figure>
+      <figure><img src="assets/img/05_dimension_sheet.png" alt="Dimension sheet" loading="lazy"><figcaption>FIG. 02-F — DIMENSION SHEET · CLASSIC REV3</figcaption></figure>
+    </div>
+    <p class="lead rv" style="margin-top:30px">Full editable STEP + print-ready STLs are on <a href="downloads.html" style="border-bottom:1px solid var(--line2)">Sheet 05 — Downloads</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="in">
+  <div class="fbrand"><img class="nl" src="assets/img/nttf_logo.png" alt="NTTF"><div><b>VERTIX WB-01</b><span>Built at NTTF RNTC Jamshedpur · 2026</span></div></div>
+  <div class="cols">
+    <div><b>Sheets</b><a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a></div>
+    <div><b>Project</b><a href="downloads.html">App v1.6.5</a><a href="vault.html">Firmware vault</a><a href="docs/01_getting_started.md">Documentation</a></div>
+  </div>
+</div>
+<div class="fine"><span>Firmware v1.6.5 · Rev C</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
+</footer>
+<button id="btt" aria-label="Back to top">↑</button>
+<div id="lb" class="hidden"><img alt="Enlarged preview"></div>
+<script src="assets/site.js"></script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { STLLoader } from 'three/addons/STLLoader.js';
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loader = new STLLoader();
+const MAT = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6, metalness: .1 }, o));
+
+const SHIFT = { plate_front: [0,0,0], plate_rear: [0,0,0], duct: [0,0,0], motor_spider: [0,0,65.5] };
+const MODELS = {
+  plate_front: 'models/plate_front.stl',
+  plate_rear:  'models/plate_rear.stl',
+  duct:        'models/duct.stl',
+  motor_spider:'models/motor_spider.stl',
+  holder_r:    'models/n20_holder_right.stl',
+  holder_l:    'models/n20_holder_left.stl'
+};
+function loadSTL(key) {
+  return new Promise((res, rej) => loader.load(MODELS[key], g => res(g), undefined, rej));
+}
+function buildDummyRobot(mats) {
+  const g = new THREE.Group();
+  const add = (mesh, x, y, z, parent) => { mesh.position.set(x, y, z); (parent || g).add(mesh); return mesh; };
+  const motor = new THREE.Group();
+  add(new THREE.Mesh(new THREE.CylinderGeometry(13.85, 13.85, 26, 28), mats.bell), 0, 0, 52.5, motor);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(13.9, 13.9, 1.6, 28), mats.goldRing), 0, 0, 64.7, motor);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 18, 16), mats.steel), 0, 0, 30.5, motor);
+  g.add(motor);
+  const prop = new THREE.Group();
+  add(new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 6, 20), mats.dark), 0, 0, 30, prop);
+  const bladeGeo = new THREE.BoxGeometry(92, 17, 1.6);
+  const b1 = new THREE.Mesh(bladeGeo, mats.blade); b1.position.set(53, 0, 29.5); b1.rotation.x = .45; prop.add(b1);
+  const b2 = new THREE.Mesh(bladeGeo, mats.blade); b2.geometry = bladeGeo.clone().rotateZ(Math.PI); b2.position.set(-53, 0, 29.5); b2.rotation.x = .45; prop.add(b2);
+  g.add(prop);
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const m = new THREE.Group();
+    add(new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.5, 24, 16).rotateZ(Math.PI / 2), mats.motorCan), sx * 95, sy * 120, 11.8, m);
+    g.add(m);
+  }
+  const wheels = [];
+  const tireGeo = new THREE.CylinderGeometry(22, 22, 17, 26).rotateZ(Math.PI / 2);
+  const hubGeo = new THREE.CylinderGeometry(9, 9, 17.4, 18).rotateZ(Math.PI / 2);
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const w = new THREE.Group();
+    add(new THREE.Mesh(tireGeo, mats.tire), sx * 116.5, sy * 120, 11.8, w);
+    add(new THREE.Mesh(hubGeo, mats.hub), sx * 116.5, sy * 120, 11.8, w);
+    g.add(w); wheels.push(w);
+  }
+  const addBoard = (w, d, h, x, y, z) => add(new THREE.Mesh(new THREE.BoxGeometry(w, d, h), mats.board), x, y, z);
+  addBoard(52, 28, 12, -24, -150, 12.5);
+  add(new THREE.Mesh(new THREE.BoxGeometry(15, 15, 6), mats.steel), -38, -158, 9.5);
+  addBoard(21, 20, 4, -74.5, -154, 8.5);
+  addBoard(21, 20, 4, -74.5, -133.5, 8.5);
+  addBoard(45, 24, 10, 42.5, -150, 11.5);
+  add(new THREE.Mesh(new THREE.BoxGeometry(30, 12, 1.2), mats.goldRing), 42.5, -150, 17.1);
+  return { g, prop, wheels };
+}
+
+(function viewer() {
+  const vp = document.getElementById('vviewport');
+  if (!vp) return;
+  let built = false;
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting && !built) { built = true; io.disconnect(); build(); } }, { threshold: .05 });
+  io.observe(vp);
+
+  async function build() {
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+    catch (e) { vp.innerHTML = '<p style="padding:24px;color:var(--dim)">WebGL unavailable — CAD renders are shown below.</p>'; return; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(vp.clientWidth, vp.clientHeight, false);
+    vp.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(42, vp.clientWidth / vp.clientHeight, 1, 4000);
+    const controls = new OrbitControls(cam, renderer.domElement);
+    controls.enableDamping = true; controls.dampingFactor = .08;
+
+    scene.add(new THREE.AmbientLight(0xffffff, .85));
+    const d1 = new THREE.DirectionalLight(0xffffff, 2.0); d1.position.set(260, 340, 420); scene.add(d1);
+    const d2 = new THREE.DirectionalLight(0xFFB472, .8); d2.position.set(-340, -160, 220); scene.add(d2);
+
+    const matsV = {
+      plate: MAT(0xc9d2dc, { roughness: .5, metalness: .05 }), duct: MAT(0xF2C230, { roughness: .35, metalness: .45 }),
+      spider: MAT(0xFF6A00, { roughness: .55 }), holder: MAT(0xE8720E, { roughness: .55 }),
+      bell: MAT(0x2b3440, { roughness: .4, metalness: .5 }), goldRing: MAT(0xF2C230, { roughness: .35, metalness: .5 }),
+      steel: MAT(0xb9c2cc, { roughness: .35, metalness: .75 }), dark: MAT(0x2e3742, { roughness: .5 }),
+      motorCan: MAT(0x39434f, { roughness: .45, metalness: .4 }), tire: MAT(0x14181d, { roughness: .95 }),
+      hub: MAT(0x55606c, { roughness: .5 }), board: MAT(0x1d3a26, { roughness: .6 }), blade: MAT(0x222a34, { roughness: .45, side: THREE.DoubleSide })
+    };
+    const partNames = [
+      ['plate_front', 'Front plate', matsV.plate], ['plate_rear', 'Rear plate', matsV.plate],
+      ['duct', 'Suction duct', matsV.duct], ['motor_spider', 'Motor spider', matsV.spider],
+      ['holder_r', 'N20 holder (R, front)', matsV.holder], ['holder_l', 'N20 holder (L, front)', matsV.holder]
+    ];
+    const groups = [];
+    const geos = {};
+    await Promise.all(Object.keys(MODELS).map(async k => { geos[k] = await loadSTL(k); }));
+    for (const [key, label, mat] of partNames) {
+      const grp = new THREE.Group(); grp.name = label;
+      const mesh = new THREE.Mesh(geos[key], mat);
+      const sh = SHIFT[key] || [0, 0, 0];
+      mesh.position.set(...sh); grp.add(mesh);
+      if (key === 'holder_r' || key === 'holder_l') {
+        const rear = new THREE.Mesh(geos[key], mat);
+        rear.position.set(sh[0], sh[1] - 240, sh[2]); grp.add(rear);
+      }
+      scene.add(grp); groups.push(grp);
+    }
+    const d = buildDummyRobot(matsV);
+    d.g.name = 'A2212 + prop · N20 motors · wheels · electronics';
+    scene.add(d.g); groups.push(d.g);
+
+    const C = new THREE.Vector3(0, 0, 36);
+    for (const grp of groups) {
+      const b = new THREE.Box3().setFromObject(grp);
+      grp.userData.dir = b.getCenter(new THREE.Vector3()).sub(C).normalize();
+    }
+    const sph = new THREE.Box3().setFromObject(scene).getBoundingSphere(new THREE.Sphere());
+    const dir = new THREE.Vector3(1.25, .95, 1.35).normalize();
+    cam.position.copy(sph.center.clone().add(dir.multiplyScalar(sph.radius * 2.5)));
+    controls.target.copy(sph.center);
+    document.getElementById('vReset').onclick = () => { cam.position.copy(sph.center.clone().add(new THREE.Vector3(1.25, .95, 1.35).normalize().multiplyScalar(sph.radius * 2.5))); controls.target.copy(sph.center); document.getElementById('vExp').value = 0; exploded = 0; };
+    addEventListener('resize', () => { cam.aspect = vp.clientWidth / vp.clientHeight; cam.updateProjectionMatrix(); renderer.setSize(vp.clientWidth, vp.clientHeight, false); });
+
+    let exploded = 0;
+    document.getElementById('vExp').oninput = e => { exploded = e.target.value / 100; };
+    const clock = new THREE.Clock();
+    (function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), .05);
+      controls.autoRotate = document.getElementById('vRot').checked && !RM;
+      controls.autoRotateSpeed = 1.1;
+      controls.update();
+      for (const grp of groups) grp.position.copy(grp.userData.dir).multiplyScalar(exploded * sph.radius * .9);
+      renderer.render(scene, cam);
+    })();
+  }
+})();
+</script>
+
+</body>
+</html>

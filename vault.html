@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Vault — VERTIX WB-01</title>
+<meta name="description" content="The encrypted VERTIX WB-01 vault — firmware, source code and the confidential project brief, unlocked with a team member's personal access code.">
+<script>(function(){try{var t=localStorage.getItem('vertix_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/img/vertix_icon.png" type="image/png">
+</head>
+<body id="top">
+<div id="prog"></div>
+
+<nav class="pagebar"><div class="in">
+  <a class="brand" href="index.html">
+    <img class="vi" src="assets/img/vertix_icon.png" alt="VERTIX">
+    <span>VERTIX</span><span class="wb">WB-01</span>
+    <img class="nl" src="assets/img/nttf_logo.png" alt="NTTF">
+  </a>
+  <div class="links">
+    <a href="index.html">HOME</a><a href="cad.html">CAD</a><a href="specs.html">SPECS</a><a href="team.html">TEAM</a><a href="downloads.html">DOWNLOADS</a><a class="active" href="vault.html">VAULT</a><a href="changelog.html">CHANGELOG</a>
+  </div>
+  <button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light / dark theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</div></nav>
+
+<div class="phead">
+  <div class="wrap">
+    <div class="sheet rv"><span>SHEET 06 / 07</span><span class="rule"></span><span>CLASSIFIED · TEAM ONLY</span></div>
+    <h1 class="rv">The <em>Vault.</em></h1>
+    <p class="lead rv">Four classified artifacts in one AES-256 encrypted package: the current firmware, the v1.2.0 archive, the complete firmware source code and the team's confidential brief — plus the robot's credentials. Each member unlocks with a personal access code issued privately by the leader. Decryption happens locally in your browser; nothing is ever sent anywhere. Every unlock is recorded.</p>
+  </div>
+</div>
+
+<main>
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div id="vaultBox" class="fr rv">
+      <p style="margin:0 0 12px;color:var(--dim);font-size:13px">Enter your personal access code</p>
+      <div class="row">
+        <input class="pin" id="vaultPin" type="password" placeholder="access code" autocomplete="off" spellcheck="false">
+        <button class="btn pri" id="vaultGo">Unlock</button>
+      </div>
+      <p id="vaultErr"></p>
+      <p style="color:var(--faint);font-size:12px;margin:6px 0 0">Forgot your code? After <b>3 failed attempts</b> the master recovery key becomes available — it is held privately by the team leader and is never published here.</p>
+    </div>
+    <div id="vaultOpen" class="hidden" style="margin-top:8px">
+      <div class="who"><div class="av" id="whoAv">–</div><div><b id="whoName">–</b><div style="color:var(--dim);font-size:12.5px" id="whoMeta">–</div></div></div>
+      <div id="secretList"></div>
+      <div id="vaultFiles"></div>
+      <h3 style="margin:28px 0 10px;font-size:15px">Access log <span style="color:var(--faint);font-size:12px;font-weight:500">— stored locally in this browser</span></h3>
+      <div class="logbox" id="logList"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn small" id="logExport">Export JSON</button>
+        <button class="btn small" id="logClear">Clear log</button>
+        <button class="btn small" id="vaultLock" style="margin-left:auto">Lock vault</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="in">
+  <div class="fbrand"><img class="nl" src="assets/img/nttf_logo.png" alt="NTTF"><div><b>VERTIX WB-01</b><span>Built at NTTF RNTC Jamshedpur · 2026</span></div></div>
+  <div class="cols">
+    <div><b>Sheets</b><a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a></div>
+    <div><b>Project</b><a href="downloads.html">App v1.6.5</a><a href="vault.html">Firmware vault</a><a href="docs/01_getting_started.md">Documentation</a></div>
+  </div>
+</div>
+<div class="fine"><span>Firmware v1.6.5 · Rev C</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
+</footer>
+<button id="btt" aria-label="Back to top">↑</button>
+<div id="lb" class="hidden"><img alt="Enlarged preview"></div>
+<script src="assets/site.js"></script>
+
+<script>
+/* ================= VAULT (wb-vault-3): per-member private access codes ================= */
+const $ = s => document.querySelector(s);
+const B = {
+  b64d: s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)),
+  b64e: u8 => btoa(String.fromCharCode(...u8))
+};
+const enc = new TextEncoder();
+let V = null, VLOAD = null;
+function loadVault() {
+  if (V) return Promise.resolve(V);
+  if (!VLOAD) VLOAD = (async () => {
+    try {
+      const r = await fetch('vault/secrets.enc.json');
+      if (!r.ok) return null;
+      const tot = +(r.headers.get('content-length') || 0);
+      if (r.body && tot > 2e6) {
+        const rd = r.body.getReader(); const chunks = []; let got = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length;
+          if (got % 2e5 < value.length) { ERR.textContent = 'Fetching encrypted vault… ' + fmt(got) + (tot ? ' of ' + fmt(tot) : ''); } }
+        V = JSON.parse(new TextDecoder().decode(new Blob(chunks))); return V;
+      }
+      V = await r.json(); return V;
+    } catch (e) { return null; }
+  })();
+  return VLOAD;
+}
+async function deriveKey(code, saltB64, iters) {
+  const km = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: B.b64d(saltB64), iterations: iters },
+    km, { name: 'AES-GCM', length: 256 }, false, ['decrypt', 'encrypt']);
+}
+async function dec(key, ivB64, ctB64, raw) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: B.b64d(ivB64) }, key, B.b64d(ctB64));
+  return raw ? new Uint8Array(pt) : new TextDecoder().decode(pt);
+}
+let PAYLOAD = null, MEMBER = null, RAWKEY = null;
+const fmt = n => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+const ERR = $('#vaultErr');
+const FAILK = 'vertix_vault_fails_v3';
+const failGet = () => { try { return +(localStorage.getItem(FAILK) || 0); } catch (e) { return 0; } };
+const failSet = n => { try { localStorage.setItem(FAILK, String(n)); } catch (e) {} };
+const LOGK = 'vertix_vault_log_v3';
+const logGet = () => { try { return JSON.parse(localStorage.getItem(LOGK)) || []; } catch (e) { return []; } };
+function logAdd(who, what, meta) {
+  const l = logGet(); l.unshift({ who, what, meta: meta || '', t: new Date().toISOString() });
+  localStorage.setItem(LOGK, JSON.stringify(l.slice(0, 200))); renderLog();
+}
+function renderLog() {
+  const l = logGet();
+  $('#logList').innerHTML = l.length ? l.map(e =>
+    `<div class="row"><b>${e.who.replace(/</g, '&lt;')}</b><span>${e.what}</span>${e.meta ? `<span>${e.meta}</span>` : ''}<span class="t">${new Date(e.t).toLocaleString()}</span></div>`).join('')
+    : '<div class="row"><span>No entries yet.</span></div>';
+}
+renderLog();
+$('#logExport').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(logGet(), null, 2)], { type: 'application/json' }));
+  a.download = 'vertix_vault_access_log.json'; a.click();
+};
+$('#logClear').onclick = () => { localStorage.removeItem(LOGK); renderLog(); };
+function bindVaultButtons() {
+  document.querySelectorAll('[data-vault-dl]').forEach(b => b.onclick = () => dl2(b.dataset.vaultDl, b));
+}
+function openVault() {
+  const S = PAYLOAD;
+  $('#whoAv').textContent = MEMBER.name.split(' ').map(w => w[0]).join('');
+  $('#whoName').textContent = MEMBER.name + ' — ' + MEMBER.role;
+  $('#whoMeta').textContent = 'Authenticated · session is local to this browser';
+  const rows = [['Robot Wi-Fi (SSID)', S.wifi_ssid], ['Robot Wi-Fi password', S.wifi_pw],
+                ['Admin password (lock / OTA / Wi-Fi)', S.admin_pw], ['Recovery key (master)', S.recovery_key]];
+  $('#secretList').innerHTML = rows.map(([k, v]) =>
+    `<div class="secret"><div><div class="k">${k}</div><code>${v.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</code></div><button class="btn small" data-cp="${v.replace(/"/g, '&quot;')}">Copy</button></div>`).join('');
+  document.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { navigator.clipboard.writeText(b.dataset.cp); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1200); });
+  $('#vaultFiles').innerHTML = '<h3 style="margin:22px 0 10px;font-size:15px">Classified artifacts <span style="color:var(--faint);font-size:12px;font-weight:500">— decrypted locally on download</span></h3>' +
+    Object.entries(S.files).map(([name, f]) =>
+      `<div class="dlcard"><span class="ftag r">SEC</span><div class="meta"><b>${f.name.replace(/</g, '&lt;')}</b><span>${f.mime} · decrypted in your browser, never uploaded</span></div><div class="act"><span style="color:var(--faint);font-family:ui-monospace,Consolas,monospace;font-size:11px">${fmt(f.size)}</span><button class="btn small" data-vault-dl="${name}">Download</button></div></div>`).join('');
+  document.querySelectorAll('#downloads [data-vault-dl]').forEach(b => { b.textContent = 'Download'; b.disabled = false; });
+  $('#vaultBox').classList.add('hidden');
+  const open = $('#vaultOpen'); open.classList.remove('hidden');
+  bindVaultButtons();
+  open.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('#vaultLock').onclick = () => {
+  PAYLOAD = null; MEMBER = null; RAWKEY = null;
+  $('#vaultOpen').classList.add('hidden'); $('#vaultBox').classList.remove('hidden');
+  $('#vaultPin').value = ''; ERR.textContent = '';
+};
+$('#vaultGo').onclick = async () => {
+  if (!V) {
+    ERR.style.color = 'var(--dim)';
+    ERR.textContent = 'Fetching encrypted vault…';
+    await loadVault();
+    if (!V) { ERR.style.color = 'var(--err)'; ERR.textContent = 'Vault data not found.'; return; }
+  }
+  const code = $('#vaultPin').value.trim();
+  if (!code) { ERR.style.color = 'var(--acc)'; ERR.textContent = 'Enter your access code.'; return; }
+  ERR.style.color = 'var(--dim)'; ERR.textContent = 'Decrypting…';
+  try {
+    let dataKeyRaw = null; MEMBER = null;
+    for (const m of V.members) {
+      try {
+        const k = await deriveKey(code, V.kdf.salt, V.kdf.iters);
+        dataKeyRaw = await dec(k, m.iv, m.ct, true);
+        MEMBER = m; break;
+      } catch (e) {}
+    }
+    if (!MEMBER) throw new Error('no wrap matched');
+    if (MEMBER.id === 'rec' && failGet() < 3) {
+      ERR.style.color = 'var(--acc)';
+      ERR.textContent = 'The master recovery key becomes available only after 3 failed attempts. ' + (3 - failGet()) + ' more to go — ask the team leader for it.';
+      logAdd('unknown', 'recovery key tried too early', (3 - failGet()) + ' more attempts needed');
+      $('#vaultBox').classList.add('shake'); setTimeout(() => $('#vaultBox').classList.remove('shake'), 380);
+      return;
+    }
+    RAWKEY = dataKeyRaw;
+    const dataKey = await crypto.subtle.importKey('raw', dataKeyRaw, 'AES-GCM', false, ['decrypt']);
+    PAYLOAD = JSON.parse(await dec(dataKey, V.data.iv, V.data.ct));
+    ERR.textContent = '';
+    failSet(0);
+    openVault();
+    logAdd(MEMBER.id === 'rec' ? 'RECOVERY KEY' : MEMBER.name + ' (' + MEMBER.role + ')',
+           'vault unlocked', MEMBER.id === 'rec' ? 'master recovery key' : 'personal access code');
+  } catch (e) {
+    failSet(failGet() + 1);
+    ERR.style.color = 'var(--err)';
+    const n = failGet();
+    ERR.textContent = 'Access denied — attempt ' + n + ' of 3.' +
+      (n >= 3 ? ' Recovery is now available — enter the master recovery key (held by the leader).' :
+       ' The master recovery key becomes available after 3 failed attempts.');
+    logAdd('unknown', 'failed unlock attempt', 'attempt ' + n + ' of 3');
+    $('#vaultBox').classList.add('shake'); setTimeout(() => $('#vaultBox').classList.remove('shake'), 380);
+  }
+};
+$('#vaultPin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#vaultGo').click(); });
+async function dl2(name, btn) {
+  if (!PAYLOAD || !RAWKEY) { $('#vaultPin').focus(); return; }
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Decrypting…';
+  try {
+    const it = PAYLOAD.files[name];
+    const dataKey = await crypto.subtle.importKey('raw', RAWKEY, 'AES-GCM', false, ['decrypt']);
+    let u8, mime, fname;
+    if (it.ct) {
+      u8 = await dec(dataKey, it.iv, it.ct, true); mime = it.mime; fname = it.name;
+    } else {
+      btn.textContent = 'Fetching…';
+      const fr = await fetch('vault/' + it.url).then(r => r.ok ? r.json() : null);
+      if (!fr) throw new Error('artifact fetch failed');
+      u8 = await dec(dataKey, fr.iv, fr.ct, true); mime = fr.mime; fname = fr.name;
+    }
+    const url = URL.createObjectURL(new Blob([u8], { type: mime }));
+    const a = document.createElement('a'); a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    btn.textContent = 'Saved';
+    logAdd(MEMBER.name + ' (' + MEMBER.role + ')', 'downloaded ' + fname, fmt(u8.length));
+  } catch (e) { btn.textContent = 'Error'; }
+  setTimeout(() => { btn.textContent = 'Download'; btn.disabled = false; }, 2200);
+}
+bindVaultButtons();
+</script>
+
+</body>
+</html>

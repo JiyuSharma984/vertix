@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog — VERTIX WB-01</title>
+<meta name="description" content="Fifteen firmware versions of the VERTIX WB-01 — from a joystick-on-a-string prototype to a locked, telemetry-rich, self-diagnosing climber.">
+<script>(function(){try{var t=localStorage.getItem('vertix_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/img/vertix_icon.png" type="image/png">
+</head>
+<body id="top">
+<div id="prog"></div>
+
+<nav class="pagebar"><div class="in">
+  <a class="brand" href="index.html">
+    <img class="vi" src="assets/img/vertix_icon.png" alt="VERTIX">
+    <span>VERTIX</span><span class="wb">WB-01</span>
+    <img class="nl" src="assets/img/nttf_logo.png" alt="NTTF">
+  </a>
+  <div class="links">
+    <a href="index.html">HOME</a><a href="cad.html">CAD</a><a href="specs.html">SPECS</a><a href="team.html">TEAM</a><a href="downloads.html">DOWNLOADS</a><a href="vault.html">VAULT</a><a class="active" href="changelog.html">CHANGELOG</a>
+  </div>
+  <button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light / dark theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</div></nav>
+
+<div class="phead">
+  <div class="wrap">
+    <div class="sheet rv"><span>SHEET 07 / 07</span><span class="rule"></span><span>FIRMWARE CHANGELOG · 15 VERSIONS</span></div>
+    <h1 class="rv">From prototype<br>to <em>hardening.</em></h1>
+    <p class="lead rv">Fifteen shipped versions took the firmware from a joystick-on-a-string prototype to a locked, telemetry-rich, self-diagnosing climber.</p>
+  </div>
+</div>
+
+<main>
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="tl rv">
+      <div class="tlitem"><span class="v">PHASE 1 · v1.0–1.4</span><b>Prototype → product</b><p>First wall climbs, ESC beep protocol decoded, password + OTA foundation, full dashboard redesign with the ARIA assistant.</p></div>
+      <div class="tlitem"><span class="v">PHASE 2 · v1.5.x</span><b>The app</b><p>Vertix Android app born, crash-hunt releases 1.5.1–1.5.5, and the v1.5.3 compatibility pattern for modern Android.</p></div>
+      <div class="tlitem"><span class="v">PHASE 3 · v1.6.0–1.6.2</span><b>Telemetry era</b><p>20 Hz WebSocket telemetry, session tokens, OTA rollback, browser-driven ESC wizard, home Wi-Fi join.</p></div>
+      <div class="tlitem"><span class="v">PHASE 4 · v1.6.3–1.6.5</span><b>Hardening</b><p>Cooling + bounded WebSocket writes, 4 s task watchdog, quietest-channel hotspot — and the control lock with calm ARIA.</p></div>
+    </div>
+    <details class="rv" open><summary><span class="tag latest">v1.6.5</span> Control lock &amp; calm ARIA — <b>latest</b></summary><div class="body">
+      Driving/arming now require the admin password (PIN-style lock screen); STOP always open. ARIA discipline: 5 s persistence, 60 s repeat suppression, calm mode. Panel reconnect 1–8 s. App versionCode 165 — the only app version distributed here.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.4</span> Stability pack</summary><div class="body">4 s task watchdog (a wedged loop reboots instead of hanging — suction can never stick). Hotspot picks the quietest of channels 1/6/11 at boot. Watchdog panic resets land in the crash log.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.3</span> Cool &amp; stable</summary><div class="body">Fixed the bare-board symptoms (73 °C die, 24 Hz loop, link flapping): bounded WebSocket writes (50 ms), 5 s server ping, CPU 240→160 MHz, Wi-Fi TX 19.5→15 dBm.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.2</span> Home Wi-Fi &amp; Nova HUD</summary><div class="body">Scan-list based home network join (AP+STA dual mode), hotspot survives; JARVIS theme renamed "Nova HUD" with a refined look, off by default.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.1</span> ESC wizard &amp; idle timeout</summary><div class="body">Browser-driven ESC calibration (the servo-tester procedure, no USB) and an optional suction idle timeout with ARIA warning.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.0</span> Telemetry, tokens, rollback</summary><div class="body">20 Hz WebSocket telemetry, 30-minute session tokens, 8-slot crash log with reset reasons, OTA rollback (anti-brick) with 30 s validation window.</div></details>
+    <details class="rv"><summary><span class="tag">v1.5.x</span> The app saga</summary><div class="body">Vertix Android app born (v1.5.0 JARVIS theme, makers manager), crash-hunt releases 1.5.1–1.5.5, photo password, v1.5.3 compatibility pattern for modern Android.</div></details>
+    <details class="rv"><summary><span class="tag">v1.3–1.4</span> Redesign</summary><div class="body">Professional multi-aspect dashboard redesign, sounds, boot sequence, offline ARIA assistant, drive tuning.</div></details>
+    <details class="rv"><summary><span class="tag">v1.0–1.2</span> Prototype → product</summary><div class="body">First wall climbs, ESC beep protocol decoded, password + OTA foundation, failsafe design.</div></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="in">
+  <div class="fbrand"><img class="nl" src="assets/img/nttf_logo.png" alt="NTTF"><div><b>VERTIX WB-01</b><span>Built at NTTF RNTC Jamshedpur · 2026</span></div></div>
+  <div class="cols">
+    <div><b>Sheets</b><a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a></div>
+    <div><b>Project</b><a href="downloads.html">App v1.6.5</a><a href="vault.html">Firmware vault</a><a href="docs/01_getting_started.md">Documentation</a></div>
+  </div>
+</div>
+<div class="fine"><span>Firmware v1.6.5 · Rev C</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
+</footer>
+<button id="btt" aria-label="Back to top">↑</button>
+<div id="lb" class="hidden"><img alt="Enlarged preview"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>

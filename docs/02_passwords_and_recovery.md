@@ -35,7 +35,7 @@ python3 tools/build_secrets.py --pwfile /secure/path/vault_passwords.json
 git add vault/secrets.enc.json && git commit -m "vault: updated" && git push
 ```
 
-Forgot your code? The team **master recovery key** (`JiyaSharma`) unlocks the site
+Forgot your code? The **master recovery key** — held privately by the team leader, never published — unlocks the site
 vault after **3 failed attempts** — the same rule as the robot firmware. The unlock is
 logged as "RECOVERY KEY". Or ask the leader to re-issue a personal code with the
 command above.

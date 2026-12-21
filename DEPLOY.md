@@ -30,7 +30,7 @@ git add vault/secrets.enc.json && git commit -m "vault: updated" && git push
 ```
 Each member has a personal access code (not roll numbers, never published). The pwfile
 is a JSON map: `{"JIYA SHARMA": "...", "UJJAINI PATRO": "...", "ANIKET SINGH": "...",
-"VATSALYA SHREYAS": "..."}`. A 5th wrap holds the master recovery key `JiyaSharma`
+"VATSALYA SHREYAS": "..."}`. A 5th wrap holds the master recovery key (value held privately by the leader — never publish it)
 (hardcoded as `RECOVERY_CODE` in the builder) — the UI only accepts it after 3 failed
 attempts. The Android app APK is a PUBLIC download (files/) — only the firmware zip
 sits inside the vault.
