@@ -112,3 +112,14 @@ document.addEventListener('DOMContentLoaded', function () {
     addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.add('hidden'); });
   }
 });
+
+/* mobile menu (index) */
+(function(){
+  var b=document.getElementById('mBtn'), n=document.getElementById('mNav');
+  if(!b||!n) return;
+  b.addEventListener('click',function(){
+    var open=n.hidden; n.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false');
+  });
+  n.addEventListener('click',function(e){ if(e.target.tagName==='A'){ n.hidden=true; b.setAttribute('aria-expanded','false'); }});
+  addEventListener('resize',function(){ if(innerWidth>700){ n.hidden=true; b.setAttribute('aria-expanded','false'); }});
+})();
