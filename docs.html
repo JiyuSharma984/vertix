@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs — VERTIX WB-01</title>
+<link rel="canonical" href="https://jiyusharma984.github.io/vertix/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Docs — VERTIX WB-01">
+<meta property="og:description" content="The complete WB-01 handbook: getting started, passwords & recovery, firmware API, hardware assembly, safety checklist.">
+<meta property="og:url" content="https://jiyusharma984.github.io/vertix/docs.html">
+<meta property="og:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docs — VERTIX WB-01">
+<meta name="twitter:description" content="The complete WB-01 handbook: getting started, passwords & recovery, firmware API, hardware assembly, safety checklist.">
+<meta name="twitter:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
+<meta name="description" content="The complete WB-01 handbook: getting started, passwords & recovery, firmware API, hardware assembly, safety checklist.">
+<script>(function(){try{var t=localStorage.getItem('vertix_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/img/vertix_icon.png" type="image/png">
+</head>
+<body id="top">
+<div id="prog"></div>
+<nav class="pagebar"><div class="in">
+  <a class="brand" href="index.html"><img class="vi" src="assets/img/vertix_icon.png" alt="VERTIX"><span>VERTIX</span><span class="wb">WB-01</span><img class="nl" src="assets/img/nttf_logo.png" alt="NTTF"></a>
+  <div class="links">
+    <a href="index.html">HOME</a><a href="cad.html">CAD</a><a href="specs.html">SPECS</a><a href="team.html">TEAM</a><a href="downloads.html">DOWNLOADS</a><a class="active" aria-current="page" href="docs.html">DOCS</a><a href="vault.html">VAULT</a><a href="changelog.html">CHANGELOG</a>
+  </div>
+  <button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light / dark theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</div></nav>
+<div class="phead"><div class="wrap">
+  <div class="sheet rv"><span>SHEET 08 / 08</span><span class="rule"></span><span>DOCUMENTATION</span></div>
+  <h1 class="rv">The whole handbook,<br><em>on one sheet.</em></h1>
+  <p class="lead rv">Getting started, recovery, firmware API, assembly, safety — rendered right here, raw Markdown one click away.</p>
+</div></div>
+<main><section style="padding-top:10px"><div class="wrap">
+  <div class="docgrid rv">
+    <nav class="docnav card" style="margin:0" aria-label="Documents">
+      <b>HANDBOOK</b>
+      <a data-p="01_getting_started.md" href="#01_getting_started">01 · Getting started</a>
+      <a data-p="02_passwords_and_recovery.md" href="#02_passwords_and_recovery">02 · Passwords &amp; recovery</a>
+      <a data-p="03_firmware_changelog.md" href="#03_firmware_changelog">03 · Firmware changelog</a>
+      <a data-p="04_hardware_assembly.md" href="#04_hardware_assembly">04 · Hardware assembly</a>
+      <a data-p="05_api_reference.md" href="#05_api_reference">05 · API reference</a>
+      <a data-p="06_safety_checklist.md" href="#06_safety_checklist">06 · Safety checklist</a>
+    </nav>
+    <article id="pane" class="card docpane" style="margin:0"><p style="color:var(--dim)">Loading…</p></article>
+  </div>
+</div></section></main>
+<footer><div class="in">
+  <div class="fbrand"><img class="nl" src="assets/img/nttf_logo.png" alt="NTTF"><div><b>VERTIX WB-01</b><span>Built at NTTF RNTC Jamshedpur · 2026</span></div></div>
+  <div class="cols"><div><b>Sheets</b><a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a><a href="docs.html">08 — Docs</a></div></div>
+</div>
+<div class="fine"><span>Firmware v1.6.5 · Rev C</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
+</footer>
+<button id="btt" aria-label="Back to top">↑</button>
+<script src="assets/site.js"></script>
+<script>
+const pane = document.getElementById('pane');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function inline(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  s = s.replace(/\*([^*]+)\*/g,'<i>$1</i>');
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,h)=>{
+    if(h.startsWith('http')) return '<a href="'+h+'" target="_blank" rel="noopener">'+t+'</a>';
+    if(h.endsWith('.md')) return '<a href="docs.html?p='+h+'">'+t+'</a>';
+    return '<a href="'+h.replace(/^\.\.\//,'')+'">'+t+'</a>';
+  });
+  return s;
+}
+function renderMD(md){
+  const out=[]; let inFence=false, fence=[], list=null;
+  for(const line of md.split('\n')){
+    if(line.trim().startsWith('```')){ if(inFence){out.push('<pre><code>'+esc(fence.join('\n'))+'</code></pre>'); fence=[]; inFence=false;} else inFence=true; continue; }
+    if(inFence){ fence.push(line); continue; }
+    const t=line.trim();
+    if(/^###\s/.test(t)){ out.push('<h3>'+inline(t.slice(4))+'</h3>'); continue; }
+    if(/^##\s/.test(t)){ out.push('<h2>'+inline(t.slice(3))+'</h2>'); continue; }
+    if(/^#\s/.test(t)){ out.push('<h2 class="doctitle">'+inline(t.slice(2))+'</h2>'); continue; }
+    if(/^---+$/.test(t)){ out.push('<hr>'); continue; }
+    if(/^>\s?/.test(t)){ out.push('<blockquote>'+inline(t.replace(/^>\s?/,''))+'</blockquote>'); continue; }
+    const ul=t.match(/^[-*]\s+(.*)/), ol=t.match(/^\d+\.\s+(.*)/);
+    if(ul){ if(list!=='ul'){ if(list)out.push('</'+list+'>'); out.push('<ul>'); list='ul'; } out.push('<li>'+inline(ul[1])+'</li>'); continue; }
+    if(ol){ if(list!=='ol'){ if(list)out.push('</'+list+'>'); out.push('<ol>'); list='ol'; } out.push('<li>'+inline(ol[1])+'</li>'); continue; }
+    if(list){ out.push('</'+list+'>'); list=null; }
+    if(!t){ continue; }
+    out.push('<p>'+inline(t)+'</p>');
+  }
+  if(list) out.push('</'+list+'>');
+  return out.join('\n');
+}
+function loadDoc(name){
+  fetch('docs/'+name).then(r=>{ if(!r.ok) throw 0; return r.text(); })
+   .then(md=>{ pane.innerHTML=renderMD(md); window.scrollTo({top:0,behavior:'smooth'});
+     document.querySelectorAll('.docnav a').forEach(a=>a.classList.toggle('active', a.dataset.p===name)); })
+   .catch(()=>{ pane.innerHTML='<p style="color:var(--err)">Document not found.</p>'; });
+}
+document.querySelectorAll('.docnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();loadDoc(a.dataset.p);}));
+const h=(location.hash||'').replace('#','');
+loadDoc(h?h+'.md':'01_getting_started.md');
+if(location.search.includes('p=')) loadDoc(decodeURIComponent(location.search.split('p=')[1]));
+</script>
+</body>
+</html>

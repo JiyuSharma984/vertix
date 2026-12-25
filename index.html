@@ -10,7 +10,16 @@
 <meta property="og:site_name" content="VERTIX WB-01">
 <meta property="og:title" content="VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur">
 <meta property="og:description" content="Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates — built in-house by four students.">
+<link rel="canonical" href="https://jiyusharma984.github.io/vertix/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur">
+<meta property="og:description" content="A ducted-fan wall-climbing robot built entirely in-house by four students at NTTF RNTC Jamshedpur — CAD, firmware, app and carbon fiber.">
+<meta property="og:url" content="https://jiyusharma984.github.io/vertix/">
 <meta property="og:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur">
+<meta name="twitter:description" content="A ducted-fan wall-climbing robot built entirely in-house by four students at NTTF RNTC Jamshedpur — CAD, firmware, app and carbon fiber.">
+<meta name="twitter:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VERTIX WB-01 — Wall-Climbing Robot">
 <meta name="twitter:description" content="Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates — built by four students at NTTF RNTC Jamshedpur.">
@@ -28,6 +37,7 @@
 <link rel="icon" href="assets/img/vertix_icon.png" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0908">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"VERTIX WB-01","description":"Ducted-fan wall-climbing robot built by students at NTTF RNTC Jamshedpur.","brand":{"@type":"Brand","name":"VERTIX"},"manufacturer":{"@type":"Organization","name":"NTTF RNTC Jamshedpur"}}</script>
 </head>
 <body id="top">
 <div id="prog"></div>
@@ -35,8 +45,9 @@
 <div class="topbar" id="topbar">
   <a class="brand" href="index.html"><img class="vi" src="assets/img/vertix_icon.png" alt="VERTIX">VERTIX <img class="nl" src="assets/img/nttf_logo.png" alt="NTTF"></a>
   <div class="links">
-    <a class="active" href="index.html">Home</a><a href="cad.html">CAD</a><a href="specs.html">Specs</a><a href="team.html">Team</a><a href="downloads.html">Downloads</a><a href="vault.html">Vault</a><a href="changelog.html">Changelog</a>
+    <a class="active" aria-current="page" href="index.html">Home</a><a href="cad.html">CAD</a><a href="specs.html">Specs</a><a href="team.html">Team</a><a href="downloads.html">Downloads</a><a href="docs.html">Docs</a><a href="vault.html">Vault</a><a href="changelog.html">Changelog</a>
   </div>
+  <button id="mBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <button id="themeBtn" onclick="toggleTheme()" aria-label="Toggle light / dark theme">
     <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9L19 19M19 5l-2.1 2.1M7.1 16.9L5 19"/></svg>
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>
@@ -44,6 +55,9 @@
 </div>
 
 <!-- SCENE 1 — the machine -->
+<div id="mNav" hidden><nav aria-label="Mobile">
+    <a href="index.html">HOME</a><a href="cad.html">CAD</a><a href="specs.html">SPECS</a><a href="team.html">TEAM</a><a href="downloads.html">DOWNLOADS</a><a href="docs.html">DOCS</a><a href="vault.html">VAULT</a><a href="changelog.html">CHANGELOG</a>
+  </nav></div>
 <header class="scene hero" id="hero">
   <div class="bg herobg"><img id="heroimg" src="assets/img/mockup_hero.jpg" alt="VERTIX WB-01 climbing a wall" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
@@ -106,7 +120,7 @@
     <canvas id="seqCanvas" aria-label="Scroll-driven 3D model of the VERTIX WB-01"></canvas>
     <div class="fallback" id="seqFallback">LOADING THE MACHINE IN 3D…</div>
     <div class="rail"><b id="seqRail"></b></div>
-    <div class="figcap" id="seqCap"><span class="fno">FIG. 03 — THE MACHINE IN SPACE</span><b>Front &amp; rear plates.</b><span>Keep scrolling — the camera circles the real geometry.</span></div>
+    <div class="figcap" id="seqCap"><span class="fno">FIG. 03 — THE MACHINE IN SPACE</span><b>Front &amp; rear plates.</b><span>Keep scrolling — the camera circles the real geometry, crown included.</span></div>
     <span class="hint">SCROLL TO SPIN</span>
   </div>
 </section>
@@ -122,7 +136,7 @@
       <figure class="rv d1"><img src="assets/img/04_half_section.png" alt="Half section render" loading="lazy"><figcaption><b>Half section</b>plate stack &amp; duct shroud</figcaption></figure>
       <figure class="rv d2"><img src="assets/img/05_dimension_sheet.png" alt="Dimension sheet" loading="lazy"><figcaption><b>Dimensions</b>classic rev3, scale 1:1</figcaption></figure>
     </div>
-    <div class="hero-cta rv"><a class="btn pri" href="cad.html">Spin the 3D model</a><a class="btn" href="specs.html">Read the specs</a></div>
+    <div class="hero-cta rv"><a class="btn pri" href="cad.html">Spin the 3D model</a><a class="btn" href="cad.html#kit">NEW · Cleaning kit</a><a class="btn" href="specs.html">Read the specs</a></div>
   </div>
 </section>
 
@@ -158,6 +172,23 @@
       <a class="dirrow" href="downloads.html"><span class="n">SHEET 05</span><div><b>Downloads</b><span class="d">CAD packs, print files, app, docs — with checksums</span></div><span class="go">OPEN →</span></a>
       <a class="dirrow" href="vault.html"><span class="n">SHEET 06</span><div><b>The Vault</b><span class="d">Encrypted firmware, source code, confidential brief</span></div><span class="go">OPEN →</span></a>
       <a class="dirrow" href="changelog.html"><span class="n">SHEET 07</span><div><b>Changelog</b><span class="d">Fifteen versions, prototype to hardening</span></div><span class="go">OPEN →</span></a>
+      <a class="dirrow" href="docs.html"><span class="n">SHEET 08</span><div><b>Documentation</b><span class="d">The full handbook — startup, recovery, API, safety</span></div><span class="go">OPEN →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="kitsec" style="padding:40px 0">
+  <div class="wrap">
+    <span class="crumb rv">NEW · CLEANING SYSTEM</span>
+    <h2 class="sec rv" style="margin-top:12px">Halo mesh crown <em>&amp;</em> wiper rail</h2>
+    <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:26px" class="halogrid">
+      <figure class="card rv" style="margin:0;padding:14px"><img src="assets/img/halo_preview.png" alt="Halo mesh crown — assembled and exploded" loading="lazy" decoding="async" style="width:100%;border-radius:10px;display:block;background:var(--panel2)"><figcaption style="font-size:11.5px;color:var(--faint);padding:10px 6px 2px;text-align:center">Team-designed cleaning kit v1 — mesh disc clamped above the spider · wiper rail on the front edge</figcaption></figure>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card rv" style="margin:0"><b style="font-size:14.5px">Bolt-on crown</b><p style="margin:6px 0 0;font-size:13.5px;color:var(--dim)">Two rings on the spider's own M3 screws (r111 · 45/135/225/315°) — boolean-verified 0.000 mm³ interference, no body modification.</p></div>
+        <div class="card rv" style="margin:0"><b style="font-size:14.5px">Your mesh, 10-second swap</b><p style="margin:6px 0 0;font-size:13.5px;color:var(--dim)">A perforated disc above the spider filters 100% of exhaust — lift the clamp ring, tap, rinse, refit.</p></div>
+        <div class="card rv" style="margin:0"><b style="font-size:14.5px">Wipes ahead of the seal</b><p style="margin:6px 0 0;font-size:13.5px;color:var(--dim)">Front-edge rail carries the PVA strip outside the suction lip — the wall is clean before the robot grips it.</p></div>
+        <div style="display:flex;gap:10px;margin-top:2px" class="rv"><a class="btn pri" href="cad.html#kit">See it in 3D</a><a class="btn" href="downloads.html">Kit files</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -171,7 +202,7 @@
     </div>
     <div class="cols">
       <div><b>Sheets</b>
-        <a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a>
+        <a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a><a href="docs.html">08 — Docs</a>
       </div>
       <div><b>Firmware</b>
         <a href="changelog.html">v1.6.5 · current</a><a href="vault.html">Source &amp; archive</a><a href="downloads.html">App v1.6.5</a>
@@ -181,6 +212,25 @@
   <div class="fine"><span>Designed, printed, soldered and coded in-house — four students, one robot.</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
 </footer>
 <button id="btt" aria-label="Back to top">↑</button>
+<button id="ariaBtn" aria-expanded="false" aria-label="Talk to Aria"><span class="aorb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.6 0-3.1-.4-4.4-1.2L3 20l1.5-4.6a8.3 8.3 0 1 1 16.5-3.9z"/></svg></span><span class="alabel">Talk to ARIA</span></button>
+
+<div id="ariaPanel" hidden>
+  <div class="ahead">
+    <canvas id="ariaWav" width="320" height="56" aria-hidden="true"></canvas>
+    <div class="atit"><b>ARIA</b><span id="ariaBrain">REFLEX BRAIN · TAP 🧠 FOR NEURAL</span></div>
+    <button id="ariaSpeak" aria-label="Toggle voice replies" class="aon">🔊</button>
+    <button id="ariaClose" aria-label="Close">×</button>
+  </div>
+  <div id="ariaLog" aria-live="polite"></div>
+  <div id="ariaChips"></div>
+  <div class="ainput">
+    <button id="ariaMic" aria-label="Voice input" title="Voice input"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <input id="ariaInput" type="text" placeholder="Ask, or tap the mic and just talk…" autocomplete="off">
+    <button id="ariaSend" aria-label="Send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+<script src="assets/aria.js"></script>
+
 <div id="lb" class="hidden"><img alt="Enlarged preview"></div>
 <script src="assets/site.js"></script>
 <script type="module">
@@ -201,15 +251,22 @@ const MODELS = {
   duct:        'models/duct.stl',
   motor_spider:'models/motor_spider.stl',
   holder_r:    'models/n20_holder_right.stl',
-  holder_l:    'models/n20_holder_left.stl'
+  holder_l:    'models/n20_holder_left.stl',
+  halo_lower:  'models/halo_lower.stl',
+  halo_upper:  'models/halo_upper.stl',
+  mesh_disc:   'models/mesh_disc.stl',
+  wiper_rail:  'models/wiper_rail.stl',
+  sponge_strip:'models/sponge_strip.stl'
 };
+const ROTZ = { wiper_rail: Math.PI };
 const SHIFT = { plate_front: [0,0,0], plate_rear: [0,0,0], duct: [0,0,0], motor_spider: [0,0,65.5] };
 
 const CAPS = [
   [0,   'Front &amp; rear plates.', 'The skeleton of the machine — two machined plates, every hole mapped.'],
-  [0.3, 'The 212 mm duct.', 'Gold shroud, 1&ndash;2 mm lip &mdash; the part that holds the wall.'],
-  [0.62,'Spider, motor, prop.', 'The A2212 heart swings an 8-inch blade inside the shroud.'],
-  [0.9, 'Every part, in space.', 'Exploded &mdash; and home again before the next scene.']
+  [0.28, 'The 212 mm duct.', 'Gold shroud, 1&ndash;2 mm lip &mdash; the part that holds the wall.'],
+  [0.5, 'Spider, motor, prop.', 'The A2212 heart swings an 8-inch blade inside the shroud.'],
+  [0.68, 'The cleaning crown.', 'Halo rings and the mesh disc clamp above the spider &mdash; the team&rsquo;s own design, bolted to the spider&rsquo;s own screws.'],
+  [0.9, 'Every part, in space.', 'Exploded &mdash; wiper rail and sponge ride the front edge, then home again.']
 ];
 
 let renderer, scene, cam, sph, groups = [], built = false, running = false, shadowMesh = null, propRef = null;
@@ -269,6 +326,9 @@ async function build() {
   const m = {
     plate: MAT(0xd8d2c4, { roughness: .5, metalness: .05 }), duct: MAT(0xF2C230, { roughness: .35, metalness: .45 }),
     spider: MAT(0x4a4238, { roughness: .55 }), holder: MAT(0x5a5348, { roughness: .55 }),
+    haloL: MAT(0x3d3830, { roughness: .5 }), haloU: MAT(0xF2C230, { roughness: .35, metalness: .5 }),
+    meshM: MAT(0x9aa4ad, { roughness: .55, metalness: .35, transparent: true, opacity: .42, side: THREE.DoubleSide }),
+    wiperM: MAT(0x39434f, { roughness: .55 }), spongeM: MAT(0xd9c05e, { roughness: .9 }),
     bell: MAT(0x2b3440, { roughness: .4, metalness: .5 }), goldRing: MAT(0xF2C230, { roughness: .35, metalness: .5 }),
     steel: MAT(0xb9c2cc, { roughness: .35, metalness: .75 }), dark: MAT(0x2e3742, { roughness: .5 }),
     motorCan: MAT(0x39434f, { roughness: .45, metalness: .4 }), tire: MAT(0x14181d, { roughness: .95 }),
@@ -277,13 +337,17 @@ async function build() {
   const partNames = [
     ['plate_front', m.plate, [0,0,0]], ['plate_rear', m.plate, [0,0,0]],
     ['duct', m.duct, [0,0,2.5]], ['motor_spider', m.spider, [0,0,68]],
-    ['holder_r', m.holder, [0,0,0]], ['holder_l', m.holder, [0,0,0]]
+    ['holder_r', m.holder, [0,0,0]], ['holder_l', m.holder, [0,0,0]],
+    ['halo_lower', m.haloL, [0,0,72]], ['halo_upper', m.haloU, [0,0,84.2]],
+    ['mesh_disc', m.meshM, [0,0,0]], ['wiper_rail', m.wiperM, [0,0,-1.1]], ['sponge_strip', m.spongeM, [0,0,0]]
   ];
   const geos = {};
   await Promise.all(Object.keys(MODELS).map(async k => { geos[k] = await loadSTL(k); }));
   for (const [key, mat, sh] of partNames) {
     const grp = new THREE.Group();
-    grp.add(new THREE.Mesh(geos[key], mat));
+    const pm = new THREE.Mesh(geos[key], mat);
+    if (ROTZ[key]) pm.rotation.z = ROTZ[key];
+    grp.add(pm);
     if (key === 'holder_r' || key === 'holder_l') {
       const rear = new THREE.Mesh(geos[key], mat);
       rear.position.set(sh[0], sh[1] - 240, sh[2]); grp.add(rear);
@@ -301,7 +365,7 @@ async function build() {
   shadowMesh.material.map = new THREE.CanvasTexture(sc); shadowMesh.position.z = -40; scene.add(shadowMesh);
 
   const C = new THREE.Vector3(0, 0, 36);
-  const EXP = [[0,1,0,70,0], [0,-1,0,70,.07], [0,0,1,62,.16], [0,0,1,108,.24], [1,0,-.1,82,.32], [-1,0,-.1,82,.36], [0,0,-1,26,.45]];
+  const EXP = [[0,1,0,70,0], [0,-1,0,70,.07], [0,0,1,62,.16], [0,0,1,108,.24], [1,0,-.1,82,.32], [-1,0,-.1,82,.36], [0,0,-1,26,.45], [0,0,1,96,.34], [0,0,1,134,.38], [0,0,1,164,.42], [0,1,.1,118,.46], [0,1,0,84,.5]];
   groups.forEach((grp, i) => {
     const e = EXP[i] || [0, 0, 1, 60, .3];
     grp.userData.exDir = new THREE.Vector3(e[0], e[1], e[2]).normalize();
