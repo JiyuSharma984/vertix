@@ -122,10 +122,10 @@
   <div class="fbrand"><img class="nl" src="assets/img/nttf_logo.png" alt="NTTF"><div><b>VERTIX WB-01</b><span>Built at NTTF RNTC Jamshedpur · 2026</span></div></div>
   <div class="cols">
     <div><b>Sheets</b><a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a><a href="docs.html">08 — Docs</a></div>
-    <div><b>Project</b><a href="downloads.html">App v1.6.5</a><a href="vault.html">Firmware vault</a><a href="docs.html?p=01_getting_started.md">Documentation</a></div>
+    <div><b>Project</b><a href="downloads.html">App v1.7.0</a><a href="vault.html">Firmware vault</a><a href="docs.html?p=01_getting_started.md">Documentation</a></div>
   </div>
 </div>
-<div class="fine"><span>Firmware v1.6.5 · Rev C</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
+<div class="fine"><span>Firmware v1.7.0 · Rev C</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
 </footer>
 <button id="btt" aria-label="Back to top">↑</button>
 <div id="lb" class="hidden"><img alt="Enlarged preview"></div>
@@ -140,7 +140,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loader = new STLLoader();
 const MAT = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6, metalness: .1 }, o));
 
-const SHIFT = { plate_front: [0,0,0], plate_rear: [0,0,0], duct: [0,0,0], motor_spider: [0,0,65.5], halo_lower: [0,0,72], halo_upper: [0,0,84.2], wiper_rail: [0,0,-1.1], mesh_disc: [0,0,0], sponge_strip: [0,0,0] };
+const SHIFT = { plate_front: [0,0,0], plate_rear: [0,0,0], duct: [0,0,0], motor_spider: [0,0,60], halo_lower: [0,0,72], halo_upper: [0,0,84.2], wiper_rail: [0,0,-1.1], mesh_disc: [0,0,0], sponge_strip: [0,0,0], elec_box: [0,0,0] };
 const ROTZ = { wiper_rail: Math.PI };
 const MODELS = {
   plate_front: 'models/plate_front.stl',
@@ -153,7 +153,8 @@ const MODELS = {
   halo_upper:  'models/halo_upper.stl',
   mesh_disc:   'models/mesh_disc.stl',
   wiper_rail:  'models/wiper_rail.stl',
-  sponge_strip:'models/sponge_strip.stl'
+  sponge_strip:'models/sponge_strip.stl',
+  elec_box:    'models/elec_box.stl'
 };
 function loadSTL(key) {
   return new Promise((res, rej) => loader.load(MODELS[key], g => res(g), undefined, rej));
@@ -245,7 +246,8 @@ function buildDummyRobot(mats) {
       ['holder_r', 'N20 holder (R, front)', matsV.holder], ['holder_l', 'N20 holder (L, front)', matsV.holder],
       ['halo_lower', 'Halo ring — lower (bolt-on)', matsV.haloL], ['halo_upper', 'Halo ring — upper (mesh clamp)', matsV.haloU],
       ['mesh_disc', 'Mesh disc (user-supplied)', matsV.meshM], ['wiper_rail', 'Wiper rail (front edge)', matsV.wiperM],
-      ['sponge_strip', 'Sponge strip (PVA)', matsV.spongeM]
+      ['sponge_strip', 'Sponge strip (PVA)', matsV.spongeM],
+      ['elec_box', 'Electronics bay (brain box)', matsV.dark]
     ];
     const groups = [];
     const geos = {};

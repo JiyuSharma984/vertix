@@ -6,28 +6,15 @@
 <title>VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur</title>
 <meta name="description" content="VERTIX WB-01 — a wall-climbing robot built by four students at NTTF RNTC Jamshedpur. Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jiyusharma984.github.io/vertix/">
 <meta property="og:site_name" content="VERTIX WB-01">
 <meta property="og:title" content="VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur">
-<meta property="og:description" content="Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates — built in-house by four students.">
-<link rel="canonical" href="https://jiyusharma984.github.io/vertix/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur">
-<meta property="og:description" content="A ducted-fan wall-climbing robot built entirely in-house by four students at NTTF RNTC Jamshedpur — CAD, firmware, app and carbon fiber.">
+<meta property="og:description" content="A ducted-fan wall-climbing robot built entirely in-house by four students — CAD, firmware, app and carbon fiber. Firmware v1.7.0 · App v1.7.0.">
 <meta property="og:url" content="https://jiyusharma984.github.io/vertix/">
-<meta property="og:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="VERTIX WB-01 — Wall-Climbing Robot · NTTF RNTC Jamshedpur">
-<meta name="twitter:description" content="A ducted-fan wall-climbing robot built entirely in-house by four students at NTTF RNTC Jamshedpur — CAD, firmware, app and carbon fiber.">
-<meta name="twitter:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
+<meta property="og:image" content="https://jiyusharma984.github.io/vertix/assets/img/og_index.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VERTIX WB-01 — Wall-Climbing Robot">
-<meta name="twitter:description" content="Ducted-fan suction, four-wheel drive, ESP32 web dashboard, OTA updates — built by four students at NTTF RNTC Jamshedpur.">
-<meta name="twitter:image" content="https://jiyusharma984.github.io/vertix/assets/img/mockup_hero.jpg">
-<script>(function(){try{var t=localStorage.getItem('vertix_theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="twitter:description" content="Ducted-fan suction, four-wheel drive, ESP32 dashboard, OTA updates — built by four students at NTTF RNTC Jamshedpur.">
+<meta name="twitter:image" content="https://jiyusharma984.github.io/vertix/assets/img/og_index.jpg">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="preload" as="image" href="assets/img/mockup_hero.jpg" fetchpriority="high">
 <script type="importmap">
@@ -205,7 +192,7 @@
         <a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a><a href="docs.html">08 — Docs</a>
       </div>
       <div><b>Firmware</b>
-        <a href="changelog.html">v1.6.5 · current</a><a href="vault.html">Source &amp; archive</a><a href="downloads.html">App v1.6.5</a>
+        <a href="changelog.html">v1.7.0 · current</a><a href="vault.html">Source &amp; archive</a><a href="downloads.html">App v1.7.0</a>
       </div>
     </div>
   </div>
@@ -256,17 +243,19 @@ const MODELS = {
   halo_upper:  'models/halo_upper.stl',
   mesh_disc:   'models/mesh_disc.stl',
   wiper_rail:  'models/wiper_rail.stl',
-  sponge_strip:'models/sponge_strip.stl'
+  sponge_strip:'models/sponge_strip.stl',
+  elec_box:    'models/elec_box.stl'
 };
 const ROTZ = { wiper_rail: Math.PI };
-const SHIFT = { plate_front: [0,0,0], plate_rear: [0,0,0], duct: [0,0,0], motor_spider: [0,0,65.5] };
+const SHIFT = { plate_front: [0,0,0], plate_rear: [0,0,0], duct: [0,0,0], motor_spider: [0,0,60] };
 
 const CAPS = [
   [0,   'Front &amp; rear plates.', 'The skeleton of the machine — two machined plates, every hole mapped.'],
   [0.28, 'The 212 mm duct.', 'Gold shroud, 1&ndash;2 mm lip &mdash; the part that holds the wall.'],
   [0.5, 'Spider, motor, prop.', 'The A2212 heart swings an 8-inch blade inside the shroud.'],
   [0.68, 'The cleaning crown.', 'Halo rings and the mesh disc clamp above the spider &mdash; the team&rsquo;s own design, bolted to the spider&rsquo;s own screws.'],
-  [0.9, 'Every part, in space.', 'Exploded &mdash; wiper rail and sponge ride the front edge, then home again.']
+  [0.9, 'Every part, in space.', 'Exploded &mdash; wiper rail and sponge ride the front edge, then home again.'],
+  [0.96, 'The brain box.', 'ESP32, ESC and motor drivers live in a ventilated bay bolted to the rear M3 grid &mdash; the robot&rsquo;s own electronics, in the robot&rsquo;s own CAD.']
 ];
 
 let renderer, scene, cam, sph, groups = [], built = false, running = false, shadowMesh = null, propRef = null;
@@ -329,6 +318,7 @@ async function build() {
     haloL: MAT(0x3d3830, { roughness: .5 }), haloU: MAT(0xF2C230, { roughness: .35, metalness: .5 }),
     meshM: MAT(0x9aa4ad, { roughness: .55, metalness: .35, transparent: true, opacity: .42, side: THREE.DoubleSide }),
     wiperM: MAT(0x39434f, { roughness: .55 }), spongeM: MAT(0xd9c05e, { roughness: .9 }),
+    boxM: MAT(0x51473a, { roughness: .65 }),
     bell: MAT(0x2b3440, { roughness: .4, metalness: .5 }), goldRing: MAT(0xF2C230, { roughness: .35, metalness: .5 }),
     steel: MAT(0xb9c2cc, { roughness: .35, metalness: .75 }), dark: MAT(0x2e3742, { roughness: .5 }),
     motorCan: MAT(0x39434f, { roughness: .45, metalness: .4 }), tire: MAT(0x14181d, { roughness: .95 }),
@@ -336,10 +326,11 @@ async function build() {
   };
   const partNames = [
     ['plate_front', m.plate, [0,0,0]], ['plate_rear', m.plate, [0,0,0]],
-    ['duct', m.duct, [0,0,2.5]], ['motor_spider', m.spider, [0,0,68]],
+    ['duct', m.duct, [0,0,2.5]], ['motor_spider', m.spider, [0,0,60]],
     ['holder_r', m.holder, [0,0,0]], ['holder_l', m.holder, [0,0,0]],
     ['halo_lower', m.haloL, [0,0,72]], ['halo_upper', m.haloU, [0,0,84.2]],
-    ['mesh_disc', m.meshM, [0,0,0]], ['wiper_rail', m.wiperM, [0,0,-1.1]], ['sponge_strip', m.spongeM, [0,0,0]]
+    ['mesh_disc', m.meshM, [0,0,0]], ['wiper_rail', m.wiperM, [0,0,-1.1]], ['sponge_strip', m.spongeM, [0,0,0]],
+    ['elec_box', m.boxM, [0,0,0]]
   ];
   const geos = {};
   await Promise.all(Object.keys(MODELS).map(async k => { geos[k] = await loadSTL(k); }));
@@ -365,7 +356,7 @@ async function build() {
   shadowMesh.material.map = new THREE.CanvasTexture(sc); shadowMesh.position.z = -40; scene.add(shadowMesh);
 
   const C = new THREE.Vector3(0, 0, 36);
-  const EXP = [[0,1,0,70,0], [0,-1,0,70,.07], [0,0,1,62,.16], [0,0,1,108,.24], [1,0,-.1,82,.32], [-1,0,-.1,82,.36], [0,0,-1,26,.45], [0,0,1,96,.34], [0,0,1,134,.38], [0,0,1,164,.42], [0,1,.1,118,.46], [0,1,0,84,.5]];
+  const EXP = [[0,1,0,70,0], [0,-1,0,70,.07], [0,0,1,62,.16], [0,0,1,108,.24], [1,0,-.1,82,.32], [-1,0,-.1,82,.36], [0,0,-1,26,.45], [0,0,1,96,.34], [0,0,1,134,.38], [0,0,1,164,.42], [0,1,.1,118,.46], [0,0,-1,34,.48], [0,1,0,84,.5]];
   groups.forEach((grp, i) => {
     const e = EXP[i] || [0, 0, 1, 60, .3];
     grp.userData.exDir = new THREE.Vector3(e[0], e[1], e[2]).normalize();

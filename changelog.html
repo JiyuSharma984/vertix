@@ -42,9 +42,9 @@
 
 <div class="phead">
   <div class="wrap">
-    <div class="sheet rv"><span>SHEET 07 / 07</span><span class="rule"></span><span>FIRMWARE CHANGELOG · 15 VERSIONS</span></div>
+    <div class="sheet rv"><span>SHEET 07 / 07</span><span class="rule"></span><span>FIRMWARE CHANGELOG · 18 VERSIONS</span></div>
     <h1 class="rv">From prototype<br>to <em>hardening.</em></h1>
-    <p class="lead rv">Fifteen shipped versions took the firmware from a joystick-on-a-string prototype to a locked, telemetry-rich, self-diagnosing climber.</p>
+    <p class="lead rv">Eighteen shipped versions took the firmware from a joystick-on-a-string prototype to a locked, telemetry-rich, self-diagnosing climber.</p>
   </div>
 </div>
 
@@ -56,8 +56,20 @@
       <div class="tlitem"><span class="v">PHASE 2 · v1.5.x</span><b>The app</b><p>Vertix Android app born, crash-hunt releases 1.5.1–1.5.5, and the v1.5.3 compatibility pattern for modern Android.</p></div>
       <div class="tlitem"><span class="v">PHASE 3 · v1.6.0–1.6.2</span><b>Telemetry era</b><p>20 Hz WebSocket telemetry, session tokens, OTA rollback, browser-driven ESC wizard, home Wi-Fi join.</p></div>
       <div class="tlitem"><span class="v">PHASE 4 · v1.6.3–1.6.5</span><b>Hardening</b><p>Cooling + bounded WebSocket writes, 4 s task watchdog, quietest-channel hotspot — and the control lock with calm ARIA.</p></div>
+      <div class="tlitem"><span class="v">PHASE 5 · v1.6.6–1.6.7</span><b>The ESC Doctor</b><p>Diagnose-and-fix era: hardware-verified signal self-test, spin-onset probe, firmware-paced recalibration, Smart Start remap — then OTA made reboot-proof and alerts made quiet.</p></div>
+      <div class="tlitem"><span class="v">PHASE 6 · v1.6.8–1.7.0</span><b>One machine, everywhere</b><p>App parity: the Android app rebuilt around the CAD-true 3D twin (crown, mesh, brain box), HUD micro-interactions (gliding tabs, liquid reveals, skeletons, pull-to-refresh), maker medallions — then the liquid-gold theme, tuned so wireframe and X-ray keep their classic blue.</p></div>
     </div>
-    <details class="rv" open><summary><span class="tag latest">v1.6.5</span> Control lock &amp; calm ARIA — <b>latest</b></summary><div class="body">
+    <details class="rv" open><summary><span class="tag latest">v1.7.0</span> Liquid gold, on your terms — <b>latest</b></summary><div class="body">
+      The whole interface (panel and app) moved to a molten-gold theme with maker photo medallions, gold glide indicator and premium card detailing — but Wireframe and X-ray twin modes keep the classic blue you know, with Gold available as a Settings → Interface option ("Twin wire accent"). Builds: firmware 1,114,454 B (85%), RAM 54,032, UI 1.7.0 · app versionCode 168.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.9</span> Maker medallions &amp; liquid-gold debut</summary><div class="body">
+      Maker cards now carry real photos in gold-ringed medallions (embedded in the firmware — works offline). Liquid-gold accent across dark, light and Nova themes; premium hairlines, tabular numerals, gold brand wordmark. App versionCode 167.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.8</span> App parity — the HUD grows hands</summary><div class="body">
+      The Android app caught up with the panel and then some: CAD-true 3D twin rebuilt from the kit STEP files (halo rings, mesh, electronics bay, spider seated flush), HUD micro-interactions (gliding tab indicator, liquid view reveals from the tapped button, skeleton handoff, pull-to-refresh, toggle squash, drag tilt, button-to-progress OTA), all respecting Reduce motion &amp; Haptics. Build 1,104,032 B (84%).</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.7</span> OTA that survives bad links &amp; quiet alerts</summary><div class="body">
+      Firmware uploads can no longer be killed by watchdog or reboot storms: the robot pauses its 20 Hz telemetry while an upload is in flight, the panel auto-retries (4 attempts, re-authenticating each time) and warns before flashing a freshly-rebooted robot. Alerts calm down: link-lost now holds 10 s before speaking and stays silent 3 minutes, weak-signal/latency alerts repeat at most every 10 minutes, and Calm alerts (critical-only voice) became the factory default. Build: 1,100,742 B (83%), RAM 54,032, UI 1.6.7.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.6</span> ESC Doctor &amp; session self-healing</summary><div class="body">
+      ESC Doctor (Settings, prop off): signal check via a D18→D34 jumper (the robot measures its own pulses back), guided spin-onset probe with classification (healthy / shifted / car-type / never calibrated), firmware-paced auto-recalibration, and Smart Start — a stored throttle remap that makes every % of the slider move the fan on any ESC, surviving reboots. Sessions now survive robot restarts (telemetry counter ax + silent re-auth). The OTA watchdog conflict (upload killed by the 4 s task watchdog) fixed: 30 s stretch + per-chunk feeds while flashing.</div></details>
+    <details class="rv"><summary><span class="tag">v1.6.5</span> Control lock &amp; calm ARIA</summary><div class="body">
       Driving/arming now require the admin password (PIN-style lock screen); STOP always open. ARIA discipline: 5 s persistence, 60 s repeat suppression, calm mode. Panel reconnect 1–8 s. App versionCode 165 — the only app version distributed here.</div></details>
     <details class="rv"><summary><span class="tag">v1.6.4</span> Stability pack</summary><div class="body">4 s task watchdog (a wedged loop reboots instead of hanging — suction can never stick). Hotspot picks the quietest of channels 1/6/11 at boot. Watchdog panic resets land in the crash log.</div></details>
     <details class="rv"><summary><span class="tag">v1.6.3</span> Cool &amp; stable</summary><div class="body">Fixed the bare-board symptoms (73 °C die, 24 Hz loop, link flapping): bounded WebSocket writes (50 ms), 5 s server ping, CPU 240→160 MHz, Wi-Fi TX 19.5→15 dBm.</div></details>
@@ -84,10 +96,10 @@
   <div class="fbrand"><img class="nl" src="assets/img/nttf_logo.png" alt="NTTF"><div><b>VERTIX WB-01</b><span>Built at NTTF RNTC Jamshedpur · 2026</span></div></div>
   <div class="cols">
     <div><b>Sheets</b><a href="index.html">01 — Home</a><a href="cad.html">02 — CAD</a><a href="specs.html">03 — Specs</a><a href="team.html">04 — Team</a><a href="downloads.html">05 — Downloads</a><a href="vault.html">06 — Vault</a><a href="changelog.html">07 — Changelog</a><a href="docs.html">08 — Docs</a></div>
-    <div><b>Project</b><a href="downloads.html">App v1.6.5</a><a href="vault.html">Firmware vault</a><a href="docs.html?p=01_getting_started.md">Documentation</a></div>
+    <div><b>Project</b><a href="downloads.html">App v1.7.0</a><a href="vault.html">Firmware vault</a><a href="docs.html?p=01_getting_started.md">Documentation</a></div>
   </div>
 </div>
-<div class="fine"><span>Firmware v1.6.5 · Rev C</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
+<div class="fine"><span>Firmware v1.7.0 · Rev C</span><span>© 2026 · NTTF RNTC Jamshedpur</span></div>
 </footer>
 <button id="btt" aria-label="Back to top">↑</button>
 <div id="lb" class="hidden"><img alt="Enlarged preview"></div>
